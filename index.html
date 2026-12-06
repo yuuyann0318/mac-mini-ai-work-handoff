@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="24時間動くMac miniへAIの仕事を引き継ぐための判断ページ">
+  <title>Mac miniへAIの仕事を引き継ぐ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232868f0'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#decision">選択画面へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="ページ上部へ">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mac mini AI仕事の引継ぎ</span>
+    </a>
+    <nav aria-label="ページ内メニュー">
+      <a href="#capacity">容量</a>
+      <a href="#decision">選ぶ</a>
+      <a href="#transfer">移し方</a>
+      <a href="#feedback">返す</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">24時間、定時でAIが動く常設PCへ</p>
+        <h1 id="hero-title">Mac miniへ<br><span>AIの仕事を引き継ぐ</span></h1>
+        <p class="hero-lead">AIの記憶と仕組み、直近6か月の仕事を優先。104GBの中に、今の業務をできるだけ多く残します。</p>
+        <div class="notice safe-notice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9 8 11 4.6-2 8-5.8 8-11V5l-8-3Zm0 4.2 4 1.5v3.4c0 3.2-1.8 5.8-4 7.1-2.2-1.3-4-3.9-4-7.1V7.7l4-1.5Z"/></svg>
+          <p><strong>このページは判断だけ。</strong>ファイルの削除・転送・外部送信はしません。選択はこのブラウザだけに保存されます。</p>
+        </div>
+      </div>
+
+      <div class="migration-figure" role="img" aria-label="元のMacから必要なものを選び、Mac miniへ移す流れ">
+        <div class="device old-device">
+          <div class="screen">
+            <span class="screen-label">現在のAI仕事</span>
+            <div class="storage-stack" id="hero-storage-stack" aria-hidden="true"></div>
+          </div>
+          <span class="device-foot">仕事単位で確認</span>
+        </div>
+
+        <div class="selection-gate" aria-hidden="true">
+          <span class="gate-dot"></span>
+          <span class="gate-dot"></span>
+          <span class="gate-dot"></span>
+          <svg viewBox="0 0 120 54"><path d="M4 27h94m-18-18 18 18-18 18"/></svg>
+          <b>AIの仕事を選ぶ</b>
+        </div>
+
+        <div class="device new-device">
+          <div class="screen">
+            <span class="screen-label">24時間動くMac mini</span>
+            <div class="budget-ring" aria-label="本人申告の空き容量104GB">
+              <span>本人申告</span>
+              <strong>104<small>GB</small></strong>
+              <em>実測ではありません</em>
+            </div>
+          </div>
+          <span class="device-foot">定時でAIが動く</span>
+        </div>
+      </div>
+
+      <div class="budget-strip" aria-label="移行容量の目安">
+        <div class="budget-live">
+          <span>いまの初期案</span>
+          <strong><b id="hero-selected">54</b>GB</strong>
+        </div>
+        <div class="budget-rail" aria-hidden="true">
+          <i id="hero-budget-fill"></i>
+          <mark id="hero-budget-marker"></mark>
+        </div>
+        <div class="budget-live">
+          <span>104GBまで残り</span>
+          <strong><b id="hero-target-remaining">50</b>GB</strong>
+        </div>
+        <div class="budget-plan-row">
+          <span>計画の枠</span><strong>予算 <b id="hero-budget">60</b>GB</strong><i></i><strong>予備 <b id="hero-reserve">44</b>GB</strong>
+        </div>
+        <p>いまの選択と計画の予算を分けて表示しています。Mac miniの空き104GBは本人申告で、こちらでは未実測です。</p>
+      </div>
+
+      <div class="priority-roadmap" aria-label="引き継ぐ優先順位">
+        <article class="priority-card core">
+          <span>優先 1</span>
+          <b>AIを動かす土台</b>
+          <p>記憶・ルール・コード・状態DB</p>
+        </article>
+        <i aria-hidden="true">→</i>
+        <article class="priority-card recent">
+          <span>優先 2</span>
+          <b>直近6か月の仕事</b>
+          <p>2026-06-06〜12-06 JST</p>
+        </article>
+        <i aria-hidden="true">→</i>
+        <article class="priority-card optional">
+          <span>優先 3</span>
+          <b>任意の重い素材</b>
+          <p>元素材は元Macや外付けへ</p>
+        </article>
+      </div>
+
+      <div class="work-lane-panel">
+        <div class="work-lanes" aria-label="Mac miniへ残すAIの仕事を選ぶ">
+          <span>Mac miniへ残す<br>AIの仕事</span>
+          <div class="work-lane" data-work-id="work-sns-launch">
+            <div><b>SNS・ローンチ</b><small>制作・分析・配信準備</small></div>
+            <div class="work-picker" aria-label="SNS・ローンチの優先度">
+              <button type="button" data-work-action="priority">優先</button><button type="button" data-work-action="later">あとで</button><button type="button" data-work-action="undecided">未定</button>
+            </div>
+          </div>
+          <div class="work-lane" data-work-id="work-knowledge-records">
+            <div><b>知識・仕事記録の整理</b><small>記憶・ルール・検索</small></div>
+            <div class="work-picker" aria-label="知識・仕事記録の整理の優先度">
+              <button type="button" data-work-action="priority">優先</button><button type="button" data-work-action="later">あとで</button><button type="button" data-work-action="undecided">未定</button>
+            </div>
+          </div>
+          <div class="work-lane" data-work-id="work-daily-planning">
+            <div><b>日報・予定・集計</b><small>記録・業務管理</small></div>
+            <div class="work-picker" aria-label="日報・予定・集計の優先度">
+              <button type="button" data-work-action="priority">優先</button><button type="button" data-work-action="later">あとで</button><button type="button" data-work-action="undecided">未定</button>
+            </div>
+          </div>
+          <div class="work-lane" data-work-id="work-audio-video">
+            <div><b>音声・動画処理</b><small>文字起こし・編集</small></div>
+            <div class="work-picker" aria-label="音声・動画処理の優先度">
+              <button type="button" data-work-action="priority">優先</button><button type="button" data-work-action="later">あとで</button><button type="button" data-work-action="undecided">未定</button>
+            </div>
+          </div>
+        </div>
+        <p>仕事ごとの容量は未測定です。ここで選んでも、自動運転は始まりません。</p>
+      </div>
+    </section>
+
+    <section id="capacity" class="section-shell section-block" aria-labelledby="capacity-title">
+      <div class="section-heading">
+        <p class="section-number">01</p>
+        <div>
+          <p class="eyebrow">まず、何が大きいかを見る</p>
+          <h2 id="capacity-title">元のMacの容量</h2>
+        </div>
+      </div>
+
+      <div class="disk-overview-strip" aria-label="元Macのディスク全体">
+        <div><span>現Macディスク全体</span><small><b id="disk-measured">—</b> 時点の実測</small></div>
+        <div><span>総容量</span><strong><b id="disk-capacity">—</b>GB</strong></div>
+        <div><span>使用</span><strong><b id="disk-used">—</b>GB</strong></div>
+        <div><span>空き</span><strong><b id="disk-free">—</b>GB</strong></div>
+      </div>
+
+      <div class="capacity-layout">
+        <article class="capacity-overview card">
+          <div class="card-head">
+            <div>
+              <span class="mini-label">今回確認できた範囲</span>
+              <strong class="huge-number"><span id="total-gb">—</span><small>GB</small></strong>
+            </div>
+            <span class="data-state" id="data-state">読み込み中</span>
+          </div>
+          <div class="segmented-bar" id="category-bar" aria-label="容量の内訳"></div>
+          <div class="legend" id="category-legend"></div>
+          <p class="scope-note" id="scope-note">公開用の要約データを読み込んでいます。</p>
+        </article>
+
+        <article class="tree-card card">
+          <div class="tree-root">
+            <span class="tree-icon" aria-hidden="true">⌘</span>
+            <div><span>元のMac</span><strong id="tree-total">— GB</strong></div>
+          </div>
+          <ol class="storage-tree" id="storage-tree" aria-label="容量が大きい順の内訳"></ol>
+        </article>
+      </div>
+
+      <div class="evidence-guide">
+        <div class="guide-visual" aria-hidden="true">
+          <span class="signal signal-strong">強</span>
+          <span class="signal-line"></span>
+          <span class="signal signal-mid">中</span>
+          <span class="signal-line"></span>
+          <span class="signal signal-weak">弱</span>
+        </div>
+        <div>
+          <h3>「最近使った」は手がかりです</h3>
+          <p>アプリの利用記録などは強い手がかり。更新日時（mtime）だけでは、実際に使ったとは言い切れません。登録あり・プロセスありも、処理の成功確認とは別です。</p>
+        </div>
+        <div class="guide-rule">
+          <span>大事な区別</span>
+          <strong>利用根拠なし ≠ 不要</strong>
+          <small>本当に使っていないかは、本人だけが確定できます。</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="decision" class="decision-section section-block" aria-labelledby="decision-title">
+      <div class="section-shell">
+        <div class="section-heading light-heading">
+          <p class="section-number">02</p>
+          <div>
+          <p class="eyebrow">用途＋時期＋容量で選ぶ</p>
+          <h2 id="decision-title">Mac miniへ引き継ぐデータを選ぶ</h2>
+          </div>
+        </div>
+
+        <div class="decision-dashboard">
+          <div class="gauge-panel">
+            <div class="gauge-copy">
+              <span>「移す」の合計</span>
+              <strong><b id="selected-gb">0</b><small>GB</small></strong>
+              <p><span id="budget-status">目安まで80GB</span></p>
+            </div>
+            <div class="gauge-track" role="progressbar" aria-label="移す容量" aria-valuemin="0" aria-valuemax="104" aria-valuenow="0" id="budget-gauge">
+              <div class="gauge-safe" id="gauge-safe"></div>
+              <div class="gauge-fill" id="gauge-fill"></div>
+              <i id="gauge-budget-line" aria-hidden="true"></i>
+            </div>
+            <div class="gauge-scale"><span>0GB</span><span id="gauge-budget-label">目安 80GB</span><span>104GB</span></div>
+          </div>
+
+          <div class="choice-summary" aria-label="選択した件数">
+            <div><span class="choice-dot move"></span><b id="count-move">0</b><small>移す</small></div>
+            <div><span class="choice-dot keep"></span><b id="count-keep">0</b><small>元Macに保管</small></div>
+            <div><span class="choice-dot review"></span><b id="count-review">0</b><small>整理候補</small></div>
+            <div><span class="choice-dot hold"></span><b id="count-hold">0</b><small>保留</small></div>
+          </div>
+        </div>
+
+        <div class="controls card">
+          <label class="search-box">
+            <span>検索</span>
+            <input id="search" type="search" placeholder="例：動画、講義、AIの作業記録" autocomplete="off">
+          </label>
+          <label>
+            <span>扱いで絞る</span>
+            <select id="filter-action">
+              <option value="all">全部</option>
+              <option value="move">移す</option>
+              <option value="keep">元Macに保管</option>
+              <option value="review">整理候補</option>
+              <option value="hold">保留</option>
+            </select>
+          </label>
+          <label>
+            <span>並び順</span>
+            <select id="sort-order">
+              <option value="size">容量が大きい順</option>
+              <option value="recent">最近の手がかり順</option>
+              <option value="recommended">初期提案順</option>
+            </select>
+          </label>
+          <button class="button secondary" type="button" id="reset-recommended">AI常設向け提案に戻す</button>
+        </div>
+
+        <div class="choice-meaning" aria-label="4つの扱いの意味">
+          <div><span class="choice-dot move"></span><p><strong>移す</strong>Mac miniで使う</p></div>
+          <div><span class="choice-dot keep"></span><p><strong>元Macに保管</strong>必要時に取り出す</p></div>
+          <div><span class="choice-dot review"></span><p><strong>整理候補</strong>本人確認後に整理</p></div>
+          <div><span class="choice-dot hold"></span><p><strong>保留</strong>根拠が足りない</p></div>
+        </div>
+
+        <div id="item-list" class="item-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state" hidden>条件に合う項目がありません。</div>
+        <p class="delete-note"><strong>ここで「整理候補」を選んでも削除されません。</strong>古い記憶は更新日だけで外しません。元素材や再取得できないものは保護表示し、整理候補にできません。</p>
+      </div>
+    </section>
+
+    <section id="transfer" class="section-shell section-block" aria-labelledby="transfer-title">
+      <div class="section-heading">
+        <p class="section-number">03</p>
+        <div>
+          <p class="eyebrow">選んだあとにやること</p>
+          <h2 id="transfer-title"><span>MacからMacへ</span><span>移す方法</span></h2>
+        </div>
+      </div>
+
+      <div class="route-recommendation">
+        <div class="route-badge">今回の本命</div>
+        <div class="route-graphic" aria-hidden="true">
+          <span class="route-node mac">元Mac</span><i>→</i><span class="route-node ssd">外付けSSD</span><i>→</i><span class="route-node mac">Mac mini</span>
+        </div>
+        <div>
+          <h3>選んだフォルダを直接コピー</h3>
+          <p>容量を見ながら小分けに移せます。今回の「全部は入らない」に合う方法です。</p>
+        </div>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card recommended">
+          <span class="method-no">A</span>
+          <h3>外付けSSD</h3>
+          <p class="method-fit">大容量・確実に進めたい</p>
+          <ol><li>元Macへ接続</li><li>選んだフォルダをコピー</li><li>取り出してMac miniへ接続</li><li>中身を確認してから移す</li></ol>
+          <a href="https://support.apple.com/ja-jp/guide/mac-help/mchl027f1d66/mac" target="_blank" rel="noopener">Apple公式を見る<span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="method-card">
+          <span class="method-no">B</span>
+          <h3>ファイル共有</h3>
+          <p class="method-fit">同じネットワークで直接</p>
+          <ol><li>元Macでファイル共有をオン</li><li>対象フォルダだけ共有</li><li>Mac miniから接続</li><li>必要なものをコピー</li></ol>
+          <a href="https://support.apple.com/ja-jp/guide/mac-help/mh17131/mac" target="_blank" rel="noopener">Apple公式を見る<span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="method-card">
+          <span class="method-no">C</span>
+          <h3>AirDrop</h3>
+          <p class="method-fit">少ないファイルをすぐ移す</p>
+          <ol><li>両方でWi‑FiとBluetoothをオン</li><li>FinderでAirDropを開く</li><li>少数の項目を送る</li><li>保存先を確認</li></ol>
+          <a href="https://support.apple.com/ja-jp/guide/mac-help/mh35868/mac" target="_blank" rel="noopener">Apple公式を見る<span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="method-card">
+          <span class="method-no">D</span>
+          <h3>ZIPでまとめる</h3>
+          <p class="method-fit">細かいファイルを1つにする</p>
+          <ol><li>フォルダをControl＋クリック</li><li>「圧縮」を選ぶ</li><li>ZIPを移す</li><li>Mac miniで展開</li></ol>
+          <a href="https://support.apple.com/ja-jp/guide/mac-help/mchlp2528/mac" target="_blank" rel="noopener">Apple公式を見る<span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="method-card wide">
+          <span class="method-no">E</span>
+          <div>
+            <h3>移行アシスタント</h3>
+            <p class="method-fit">アカウント・アプリ・設定もまとめる</p>
+          </div>
+          <div class="wide-flow" aria-hidden="true"><span>容量を計算</span><i>→</i><span>項目を選択</span><i>→</i><span>転送</span></div>
+          <p>Apple公式では、カテゴリや特定項目を選べます。104GBに収まるかを先に確認しましょう。</p>
+          <a href="https://support.apple.com/ja-jp/102613" target="_blank" rel="noopener">Apple公式を見る<span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+
+      <div class="caution-flow" aria-label="移行時の注意点">
+        <div class="caution-title"><span>移す前に</span><strong>4つ確認</strong></div>
+        <div class="caution-step"><b>1</b><p><strong>ZIPの容量</strong>圧縮率は未測定。動画は大きく減らない場合があります。元Macの空きは実測時<span id="current-free-inline">—</span>GB。全部のコピーとZIPを同時に作らず、外付けSSDへ直接コピーするか小分けにします。</p></div>
+        <div class="caution-step"><b>2</b><p><strong>アプリの再設定</strong>ログイン・ライセンス・メールなどは、Mac miniで再設定が必要な場合があります。</p></div>
+        <div class="caution-step"><b>3</b><p><strong>自動処理の二重実行</strong>絶対パス、定期処理、常駐アプリは移しただけで動くとは限りません。旧Macと同時に動かさないよう確認します。</p></div>
+        <div class="caution-step"><b>4</b><p><strong>24時間運用</strong>スリープ・画面オフ・停電後・再起動・FileVault解除後の再ログインを、Mac mini実機で確認します。LaunchAgentはログイン前から動く保証がありません。</p></div>
+      </div>
+
+      <div class="cutover-card" aria-label="定期処理を1つずつ切り替える流れ">
+        <div>
+          <span>定期処理の切替</span>
+          <h3>1つずつ、送信しないテストから</h3>
+        </div>
+        <ol>
+          <li><b>1</b><span>対象を1つ選ぶ</span></li>
+          <li><b>2</b><span>送信なしでテスト</span></li>
+          <li><b>3</b><span>旧Mac側を止める</span></li>
+          <li><b>4</b><span>miniで1回確認</span></li>
+          <li><b>5</b><span>定期実行を開始</span></li>
+          <li><b>6</b><span>次の処理へ</span></li>
+        </ol>
+        <p><strong>送信なしで試せない処理は、先に旧Macを止めてから、Mac miniで1回だけ確認します。</strong>今回は常駐登録・停止・Mac miniへの接続や転送は実施していません。</p>
+      </div>
+    </section>
+
+    <section id="feedback" class="feedback-section section-block" aria-labelledby="feedback-title">
+      <div class="section-shell feedback-layout">
+        <div>
+          <div class="section-heading light-heading">
+            <p class="section-number">04</p>
+            <div>
+              <p class="eyebrow">選択をこの会話へ返す</p>
+              <h2 id="feedback-title">判断結果をコピー</h2>
+            </div>
+          </div>
+          <p class="feedback-lead">項目名やローカルの場所は含めず、公開用IDと選択だけを出します。</p>
+          <label class="comment-box">
+            <span>補足コメント（任意）</span>
+            <textarea id="free-comment" rows="5" placeholder="例：動画の元素材は外付けSSDへ。AIの作業記録はMac miniへ。"></textarea>
+          </label>
+          <div class="feedback-actions">
+            <button class="button primary" id="copy-feedback" type="button">この会話へ返す文をコピー</button>
+            <button class="button ghost" id="download-feedback" type="button">JSONをダウンロード</button>
+          </div>
+          <p class="privacy-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5Zm-3 5a3 3 0 0 1 6 0v3H9V7Zm3 7a2 2 0 0 1 1 3.73V19h-2v-1.27A2 2 0 0 1 12 14Z"/></svg>選択とコメントは自動送信されません。コピーまたはダウンロードを押したときだけ、端末内に結果を作ります。</p>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <aside class="feedback-preview" aria-label="返却内容の要約">
+          <span>返す内容</span>
+          <div class="preview-source"><small>出典ID</small><code id="feedback-source-id">—</code></div>
+          <div class="preview-total"><small>移す合計</small><strong><b id="preview-gb">0</b>GB</strong></div>
+          <div class="preview-bars" id="preview-bars" aria-hidden="true"></div>
+          <ul id="preview-counts"></ul>
+          <p>公開用ID＋選択＋コメントだけ</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-shell data-notes section-block" aria-labelledby="data-notes-title">
+      <div class="section-heading compact-heading">
+        <p class="section-number">i</p>
+        <div>
+          <p class="eyebrow">数字の読み方</p>
+          <h2 id="data-notes-title">このページのデータ</h2>
+        </div>
+      </div>
+      <dl class="data-grid">
+        <div><dt>出典ID</dt><dd id="meta-source">—</dd></div>
+        <div><dt>実測時刻</dt><dd id="meta-measured">—</dd></div>
+        <div><dt>GBの定義</dt><dd id="meta-gb">1GB = 10⁹ bytes</dd></div>
+        <div><dt>母集団</dt><dd id="meta-population">—</dd></div>
+        <div><dt>元Macの空き</dt><dd><span id="meta-current-free">—</span>GB（Data volume・実測時）</dd></div>
+        <div class="wide-meta"><dt>未取得・対象外</dt><dd id="meta-limitations">—</dd></div>
+        <div class="wide-meta"><dt>104GBについて</dt><dd>本人申告の空き容量です。この調査ではMac miniを実測していません。</dd></div>
+      </dl>
+      <p class="source-policy">公開しているのは用途を抽象化した要約だけです。ローカルの詳しい場所・個人名・顧客名・内部の設計資料・元の棚卸しデータは公開していません。今回は実際の削除・転送・常駐登録・停止・Mac mini接続を行っていません。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>このページは判断を助けるものです。削除・転送は別の作業として、本人の選択後に行います。</p>
+    <a href="#top">上へ戻る ↑</a>
+  </footer>
+
+  <noscript>このページの選択機能にはJavaScriptが必要です。</noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
