@@ -1,612 +1,363 @@
 "use strict";
 
-const DATA_URL = "data/public-safe-summary.json";
-const ACTIONS = ["move", "keep", "review", "hold"];
-const ACTION_LABELS = {
-  move: "移す",
-  keep: "元Macに保管",
-  review: "整理候補",
-  hold: "保留",
+const DATA_URL = "data/public-safe-summary.json?v=mac-mini-settings-v3-20261206";
+const CHOICES = ["include", "exclude", "hold"];
+const CHOICE_LABELS = { include: "引き継ぐ", exclude: "これは不要", hold: "接続後に確認" };
+const STATUS_LABELS = {
+  prepared: "引継ぎパックに準備済み",
+  reinstall: "新Macで再インストール",
+  manual_restore: "新Macで手動復元",
+  cloud_restore: "ログイン後にクラウド復元",
+  reauthenticate: "再ログインが必要",
+  hold: "接続後に確認",
+  reference_only: "手順だけ準備",
+  excluded: "今回移さない",
 };
-const ACTION_COLORS = {
-  move: "#3cc391",
-  keep: "#55a0ff",
-  review: "#f2a64c",
-  hold: "#9b8bd8",
+const ICONS = {
+  ai: "AI", knowledge: "文", transcript: "録", journal: "日", sns: "SNS",
+  launch: "配", finance: "¥", office: "24h", mouse: "⌁", input: "あ", default: "仕",
 };
-const WORK_ACTIONS = ["priority", "later", "undecided"];
-const WORK_ACTION_LABELS = { priority: "優先", later: "あとで", undecided: "未定" };
-const WORK_DEFAULTS = {
-  "work-sns-launch": "priority",
-  "work-knowledge-records": "priority",
-  "work-daily-planning": "undecided",
-  "work-audio-video": "undecided",
+const DISPLAY_OVERRIDES = {
+  "ai-foundation": {
+    product: "Codex・Claude Codeの仕事ルールと記憶",
+    transfer: "本人ルール、AIの作業手順、本人用の手順集、過去の判断メモを入れます。会話ログや認証情報は入れません。",
+    action: "CodexとClaude Codeを入れ直す・再ログイン・外部サービスをつなぎ直す・本人ルールと過去の判断を読めるか確認します。",
+  },
+  "obsidian-knowledge": {
+    product: "Obsidianの本人ボイスと仕事ナレッジ",
+    transfer: "本人ボイス、仕事ナレッジ、過去の指摘、事業判断、タスク記録の文章を入れます。写真や動画は入れません。",
+    action: "Obsidianを入れ直す・文章フォルダを開く・本人ボイスと過去の仕事を検索できるか確認・必要な添付はクラウド側で確認します。",
+  },
+  "meeting-transcripts": {
+    product: "会議の文字起こしと検索",
+    now: "録音や会議から時刻つきの文字起こしを作り、過去の発言を文章で検索しています。",
+    transfer: "文字起こしを作るコード、現在の文字起こし、検索と表示に必要な記録を入れます。元の音声・動画は入れません。",
+    action: "文字起こしに必要なアプリを入れ直す・文章の保存先を合わせる・元の音声は元Macかクラウドで参照・定時実行せず1件だけ送信なしで試します。",
+  },
+  "task-journal": {
+    product: "AIがした仕事のタスク日記",
+    transfer: "タスク日記を記録・同期・検索するコードと、これまでの記録を入れます。",
+    action: "会話ログと文章フォルダの場所を合わせる・これまでの日記を開けるか確認・古い記録を変えず、新しい記録を1件だけ試します。",
+  },
+  "sns-tools": {
+    product: "Threads日次生成・Reel Daily・Instagram AI Radar",
+    transfer: "3つの仕組みを動かすコード、説明書、確認テスト、安全な設定例、小さな状態データを入れます。写真・動画は入れません。",
+    action: "Node.jsを入れ直す・安全な設定例から新Mac用設定を作る・Googleなどへ再ログイン・公開や送信をせず1つずつ動作確認します。",
+  },
+  "launch-tool": {
+    product: "セミナー進行表の仕組み",
+    transfer: "Google Apps Scriptのコード、操作画面、確認テスト、使い方を入れます。",
+    action: "Googleへ再ログイン・進行表を開けるか確認・進行表と仕組みの接続を確認・本番と手元の違いを確認してから編集します。",
+  },
+  "reports-invoices": {
+    product: "LINE資金日報と請求書づくり",
+    transfer: "請求書と資金日報を作るコード、設定例、計算ルール、確認テスト、操作画面を入れます。実際の金額や振込先は入れません。",
+    action: "必要なアプリを入れ直す・本人情報と振込先を新Macで設定・LINEや金融サービスへ再ログイン・送信せず計算結果だけ試します。",
+  },
+  "ai-office-observer": {
+    product: "AIオフィスの稼働表示",
+    transfer: "AIの稼働状況を画面へ表示するコード、確認テスト、安全な仕事名を入れます。認証情報は入れません。",
+    action: "公開先へ再ログイン・外部へ送らない確認モードで表示内容を確認・旧Mac側を止める・新Macで1回だけ表示を確認してから定時実行を判断します。",
+  },
+  "mx-ergo-s": {
+    product: "MX ERGO Sのボタンと速度",
+    transfer: "8つのアプリごとのボタン割当、ポインタ62%、スクロール64%、標準方向、水平スクロールONの確認表を入れます。機器IDを含む元設定ファイルは入れません。",
+    action: "MX ERGO SをBluetoothで接続・Logi Options+を入れ直す・Logi IDで設定を復元（バックアップがなければ確認表で手動）・デバイス制御（旧アクセシビリティ）、入力監視、Bluetoothを許可・左右移動を確認します。",
+  },
+  "mac-keyboard-ime": {
+    product: "日本語入力・文字置換・デスクトップ移動",
+    transfer: "ABCとApple日本語ローマ字、文字置換の件数、左右移動ショートカットの確認表を入れます。文字置換の本文は入れません。",
+  },
+  "scheduled-jobs": {
+    product: "SNS・日報・AIオフィスなどの定時実行",
+    transfer: "処理の名前、時刻、今のMacで登録されているかの確認表を入れます。新Macへ自動登録しません。",
+    action: "停止済みの処理は戻さない・ログインや外部連携を個別確認・旧Macを止めてから新Macで1回だけ確認・必要なものだけ定時実行します。",
+  },
 };
-const CATEGORY_COLORS = ["#2868f0", "#36afcf", "#22a875", "#ef8b3f", "#8269d5", "#d85f78", "#65758f"];
 
-const appState = {
-  data: null,
-  items: [],
-  choices: {},
-  workChoices: {},
-  recommendedBudgetGb: 75,
-  targetCapacityGb: 104,
-};
-
+const state = { data: null, cards: [], choices: {} };
 const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-function finiteNumber(value, fallback = 0) {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : fallback;
-}
-
-function roundGb(value) {
-  const n = finiteNumber(value);
-  if (n === 0) return "0";
-  if (n < 0.001) return n.toFixed(5);
-  if (n < 0.1) return n.toFixed(2);
-  if (n < 10) return n.toFixed(1);
-  return Math.round(n).toLocaleString("ja-JP");
-}
-
-function text(value, fallback = "未取得") {
-  if (Array.isArray(value)) return value.filter(Boolean).join("・") || fallback;
+function asText(value, fallback = "未確認") {
+  if (Array.isArray(value)) return value.filter(Boolean).map(String).join("・") || fallback;
   if (value === null || value === undefined || String(value).trim() === "") return fallback;
   return String(value);
 }
 
-function normalizeAction(value) {
-  const raw = String(value || "").toLowerCase();
-  if (["move", "transfer", "移す", "移行", "mac miniへ移す"].some((v) => raw.includes(v))) return "move";
-  if (["keep", "retain", "保管", "元mac", "残す"].some((v) => raw.includes(v))) return "keep";
-  if (["review", "整理", "削除候補", "再取得"].some((v) => raw.includes(v))) return "review";
-  return "hold";
+function asList(value) {
+  if (Array.isArray(value)) return value.filter(Boolean).map(String);
+  return value === null || value === undefined || String(value).trim() === "" ? [] : [String(value)];
 }
 
-function recentLevel(value) {
-  const raw = String(value || "").toLowerCase();
-  if (["strong", "high", "recent", "active", "強", "利用あり"].some((v) => raw.includes(v))) return "strong";
-  if (["medium", "mid", "中", "更新あり"].some((v) => raw.includes(v))) return "mid";
-  return "weak";
+function normalizeChoice(value) {
+  return CHOICES.includes(value) ? value : "include";
 }
 
-function recentLabel(value) {
-  const raw = String(value || "").toLowerCase();
-  if (["registered", "process", "loaded", "登録", "プロセス"].some((v) => raw.includes(v))) {
-    return "設定・プロセスあり（成功未確認）";
-  }
-  if (raw.includes("更新だけ") || raw.includes("mtime")) return "更新日時のみ（利用は未確認）";
-  const level = recentLevel(value);
-  return level === "strong" ? "利用の手がかり：強" : level === "mid" ? "利用の手がかり：中" : "利用の手がかり：弱・未取得";
+function formatBytes(value) {
+  if (value === null || value === undefined || value === "") return "容量は未測定";
+  const bytes = Number(value);
+  if (!Number.isFinite(bytes) || bytes < 0) return "容量は未測定";
+  if (bytes < 1000) return `${Math.round(bytes).toLocaleString("ja-JP")}B`;
+  if (bytes < 1e6) return `${(bytes / 1e3).toFixed(bytes < 1e4 ? 1 : 0)}KB`;
+  if (bytes < 1e9) return `${(bytes / 1e6).toFixed(bytes < 1e7 ? 1 : 0)}MB`;
+  return `${(bytes / 1e9).toFixed(bytes < 1e10 ? 2 : 1)}GB`;
 }
 
-function normalizePriority(value) {
-  const raw = String(value || "").toLowerCase();
-  if (["ai_core", "core", "基盤", "土台", "記憶", "ルール", "状態db"].some((v) => raw.includes(v))) return "ai_core";
-  if (["recent_work", "recent", "直近", "6か月", "半年"].some((v) => raw.includes(v))) return "recent_work";
-  if (["heavy_optional", "optional", "heavy", "重い素材", "任意"].some((v) => raw.includes(v))) return "heavy_optional";
-  return "unclassified";
+function formatCount(value) {
+  const count = Number(value);
+  return Number.isFinite(count) && count >= 0 ? `${Math.round(count).toLocaleString("ja-JP")}ファイル` : "ファイル数は未測定";
 }
 
-function priorityLabel(value) {
-  return value === "ai_core" ? "優先1・AIの土台" : value === "recent_work" ? "優先2・直近6か月" : value === "heavy_optional" ? "優先3・重い素材" : "優先度を本人確認";
+function cardIcon(card) {
+  const haystack = `${card.category} ${card.product}`.toLowerCase();
+  if (haystack.includes("logi") || haystack.includes("mouse") || haystack.includes("マウス")) return ICONS.mouse;
+  if (haystack.includes("日本語") || haystack.includes("input")) return ICONS.input;
+  if (haystack.includes("obsidian") || haystack.includes("知識")) return ICONS.knowledge;
+  if (haystack.includes("録音") || haystack.includes("会議") || haystack.includes("文字起こし")) return ICONS.transcript;
+  if (haystack.includes("日記") || haystack.includes("journal")) return ICONS.journal;
+  if (haystack.includes("threads") || haystack.includes("reel") || haystack.includes("instagram") || haystack.includes("sns")) return ICONS.sns;
+  if (haystack.includes("請求") || haystack.includes("資金") || haystack.includes("収支")) return ICONS.finance;
+  if (haystack.includes("office") || haystack.includes("監視")) return ICONS.office;
+  if (haystack.includes("seminar") || haystack.includes("セミナー") || haystack.includes("ローンチ")) return ICONS.launch;
+  if (haystack.includes("codex") || haystack.includes("claude") || haystack.includes("ai")) return ICONS.ai;
+  return ICONS.default;
 }
 
-function normalizeItem(raw, index) {
-  const cautions = Array.isArray(raw.cautions) ? raw.cautions.filter(Boolean).map(String) : raw.cautions ? [String(raw.cautions)] : [];
-  const reasons = Array.isArray(raw.reasons) ? raw.reasons.filter(Boolean).map(String) : raw.reasons ? [String(raw.reasons)] : [];
-  const protectedItem = raw.is_original_asset === true || raw.can_redownload === false;
+function normalizeCard(raw, index) {
+  const status = asText(raw.status, "hold");
+  const statusValue = typeof raw.status === "object" ? asText(raw.status.value, "hold") : status;
+  const statusLabel = asText(raw.status_label ?? (typeof raw.status === "object" ? raw.status.label : null), STATUS_LABELS[statusValue] || statusValue);
+  const display = DISPLAY_OVERRIDES[raw.id] || {};
   return {
-    id: text(raw.id, `item-${String(index + 1).padStart(3, "0")}`),
-    label: text(raw.label, "用途を確認中のデータ"),
-    sizeGb: finiteNumber(raw.logical_size_gb ?? raw.size_gb ?? raw.physical_size_gb),
-    physicalGb: finiteNumber(raw.physical_size_gb ?? raw.size_gb),
-    recentSignal: text(raw.recent_signal, "未取得"),
-    signalBasis: text(raw.signal_basis, "利用の根拠は取得できていません"),
-    confidence: text(raw.confidence, "未評価"),
-    recommendation: normalizeAction(raw.recommended_action),
-    reasons,
-    cautions,
-    canRedownload: raw.can_redownload,
-    original: raw.is_original_asset === true,
-    protected: protectedItem,
-    priority: normalizePriority(raw.priority_group),
+    id: asText(raw.id, `setting-${index + 1}`),
+    category: asText(raw.category, "仕事の仕組み"),
+    product: display.product || asText(raw.product_or_work, "確認中の設定"),
+    now: display.now || asText(raw.now),
+    transfer: display.transfer || asText(raw.transfer_contents),
+    restores: asText(raw.restores),
+    action: display.action || asText(raw.new_mac_actions),
+    status: statusValue,
+    statusLabel,
+    evidence: asText(raw.evidence_level, "実測範囲を確認中"),
+    bytes: raw.logical_bytes,
+    fileCount: raw.file_count,
+    exclusions: asList(raw.exclusions),
+    notes: asList(raw.notes),
+    defaultChoice: normalizeChoice(raw.default_choice),
   };
 }
 
 function normalizeData(raw) {
-  const items = (Array.isArray(raw.items) ? raw.items : []).map(normalizeItem);
-  const categories = (Array.isArray(raw.categories) ? raw.categories : []).map((category, index) => ({
-    label: text(category.label ?? category.name, `分類${index + 1}`),
-    sizeGb: finiteNumber(category.allocated_size_gb ?? category.size_gb ?? category.physical_size_gb ?? category.value_gb),
-  })).filter((category) => category.sizeGb > 0);
-  const target = raw.user_reported_target_capacity_gb;
-  const targetCapacity = finiteNumber(typeof target === "object" ? target.value : target, 104);
-  const initialMoveGb = items.filter((item) => item.recommendation === "move").reduce((sum, item) => sum + item.sizeGb, 0);
-  const calculatedBudget = Math.ceil((initialMoveGb * 1.15) / 5) * 5;
-  const recommendedBudget = finiteNumber(raw.recommended_budget_gb, Math.min(75, Math.max(20, calculatedBudget || 75)));
-  const totalAllocated = finiteNumber(raw.totals?.allocated_size_gb ?? raw.totals?.home_readable_allocated_gb ?? raw.totals?.size_gb ?? raw.total_size_gb);
-
+  if (String(raw.schema_version || "") !== "3.0") throw new Error("公開データの版が3.0ではありません");
+  if (!Array.isArray(raw.cards) || raw.cards.length === 0) throw new Error("引継ぎカードがありません");
   return {
-    generatedAt: text(raw.generated_at_jst),
-    sourceId: text(raw.source_id),
-    gbDefinition: text(raw.gb_definition, "1GB = 10⁹ bytes"),
-    coverage: text(raw.coverage),
-    limitations: text(raw.limitations),
-    targetCapacity,
-    targetMeasured: typeof target === "object" ? target.measured === true : false,
-    totalAllocated,
-    currentMacFreeGb: finiteNumber(raw.totals?.current_mac_data_volume_available_gb ?? raw.totals?.current_mac_free_gb),
-    diskCapacityGb: finiteNumber(raw.totals?.current_mac_data_volume_capacity_gb),
-    diskUsedGb: finiteNumber(raw.totals?.current_mac_data_volume_used_gb),
-    diskMeasuredAt: text(raw.totals?.data_volume_measured_at_jst, "時刻未取得"),
-    categories,
-    items,
-    recommendedBudget,
+    schemaVersion: "3.0",
+    sourceId: asText(raw.source_id),
+    generatedAt: asText(raw.generated_at_jst),
+    gbDefinition: "1GB = 10⁹ bytes",
+    coverage: asText(raw.purpose),
+    limitations: raw.summary?.migration_status?.mac_mini_connected === false
+      ? "Mac miniへの接続・コピー・再ログイン・定期実行は未実施"
+      : "新Macでの動作確認が必要",
+    summary: raw.summary && typeof raw.summary === "object" ? raw.summary : {},
+    migration: raw.summary?.migration_status || raw.migration_status || {},
+    cards: raw.cards.map(normalizeCard),
   };
 }
 
-function storageKey() {
-  return `mac-mini-storage-review:${appState.data?.sourceId || "unknown"}:choices`;
+function storagePrefix() {
+  return `mac-mini-settings-handoff:v3:${state.data.sourceId}`;
 }
 
-function commentKey() {
-  return `mac-mini-storage-review:${appState.data?.sourceId || "unknown"}:comment`;
+function choicesKey() { return `${storagePrefix()}:choices`; }
+function commentKey() { return `${storagePrefix()}:comment`; }
+
+function loadState() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(choicesKey()) || "{}"); } catch { saved = {}; }
+  const ids = new Set(state.cards.map((card) => card.id));
+  state.choices = Object.fromEntries(state.cards.map((card) => {
+    const value = ids.has(card.id) && CHOICES.includes(saved[card.id]) ? saved[card.id] : card.defaultChoice;
+    return [card.id, value];
+  }));
+  try { $("#free-comment").value = localStorage.getItem(commentKey()) || ""; } catch { /* 保存不可でも操作を続ける */ }
 }
 
-function workStorageKey() {
-  return `mac-mini-storage-review:${appState.data?.sourceId || "unknown"}:work-choices`;
+function saveChoices() {
+  try { localStorage.setItem(choicesKey(), JSON.stringify(state.choices)); }
+  catch { showStatus("このブラウザでは保存できません。JSONをダウンロードしてください。", true); }
 }
 
-function loadSavedChoices() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey()) || "{}");
-    const validIds = new Set(appState.items.map((item) => item.id));
-    return Object.fromEntries(Object.entries(saved).filter(([id, action]) => validIds.has(id) && ACTIONS.includes(action)));
-  } catch {
-    return {};
-  }
+function statusClass(value) {
+  if (["hold", "reference_only"].includes(value)) return "hold";
+  if (["reauthenticate", "cloud_restore", "manual_restore", "reinstall"].includes(value)) return "reauth";
+  return "";
 }
 
-function applyInitialChoices() {
-  const saved = loadSavedChoices();
-  appState.choices = {};
-  appState.items.forEach((item) => {
-    let action = saved[item.id] || item.recommendation;
-    if (action === "review" && item.protected) action = item.original ? "keep" : "hold";
-    appState.choices[item.id] = action;
+function searchableText(card) {
+  return [card.category, card.product, card.now, card.transfer, card.restores, card.action, ...card.notes].join(" ").toLowerCase();
+}
+
+function renderCard(card) {
+  const fragment = $("#card-template").content.cloneNode(true);
+  const article = fragment.querySelector(".handoff-card");
+  article.dataset.cardId = card.id;
+  fragment.querySelector(".app-icon").textContent = cardIcon(card);
+  fragment.querySelector(".card-category").textContent = card.category;
+  fragment.querySelector(".card-title").textContent = card.product;
+  const status = fragment.querySelector(".card-status");
+  status.textContent = card.statusLabel;
+  const extraStatusClass = statusClass(card.status);
+  if (extraStatusClass) status.classList.add(extraStatusClass);
+  fragment.querySelector(".card-size").textContent = formatBytes(card.bytes);
+  fragment.querySelector(".card-now").textContent = card.now;
+  fragment.querySelector(".card-transfer").textContent = card.transfer;
+  fragment.querySelector(".card-action").textContent = card.action;
+  fragment.querySelector(".card-restores").textContent = card.restores;
+  fragment.querySelector(".card-evidence").textContent = `確認根拠：${card.evidence}${card.fileCount === null || card.fileCount === undefined ? "" : `／${formatCount(card.fileCount)}`}`;
+
+  const notes = fragment.querySelector(".card-notes");
+  const noteItems = [...card.exclusions.map((item) => `入れないもの：${item}`), ...card.notes];
+  if (noteItems.length === 0) fragment.querySelector(".card-details").hidden = true;
+  noteItems.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    notes.append(li);
   });
-  try {
-    const savedWork = JSON.parse(localStorage.getItem(workStorageKey()) || "{}");
-    appState.workChoices = Object.fromEntries(Object.entries(WORK_DEFAULTS).map(([id, initial]) => [
-      id,
-      WORK_ACTIONS.includes(savedWork[id]) ? savedWork[id] : initial,
-    ]));
-  } catch {
-    appState.workChoices = { ...WORK_DEFAULTS };
-  }
-  try {
-    $("#free-comment").value = localStorage.getItem(commentKey()) || "";
-  } catch {
-    // localStorageが使えないブラウザでも、画面内の操作は続ける。
-  }
+
+  fragment.querySelectorAll("[data-choice]").forEach((button) => {
+    const choice = button.dataset.choice;
+    button.setAttribute("aria-pressed", String(state.choices[card.id] === choice));
+    button.classList.toggle("active", state.choices[card.id] === choice);
+    button.addEventListener("click", () => {
+      state.choices[card.id] = choice;
+      saveChoices();
+      refreshCards();
+    });
+  });
+  return { fragment, article };
 }
 
-function persistWorkChoices() {
-  try {
-    localStorage.setItem(workStorageKey(), JSON.stringify(appState.workChoices));
-  } catch {
-    showToast("このブラウザでは仕事の選択を保存できません。JSONをダウンロードしてください。", true);
-  }
-}
-
-function persistChoices() {
-  try {
-    localStorage.setItem(storageKey(), JSON.stringify(appState.choices));
-  } catch {
-    showToast("このブラウザでは選択を保存できません。JSONをダウンロードしてください。", true);
-  }
-}
-
-function el(tag, className, content) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (content !== undefined) node.textContent = content;
-  return node;
-}
-
-function renderHeroStack() {
-  const container = $("#hero-storage-stack");
+function refreshCards() {
+  const search = $("#search").value.trim().toLowerCase();
+  const filter = $("#filter-choice").value;
+  const visible = state.cards.filter((card) => {
+    const matchesSearch = !search || searchableText(card).includes(search);
+    const matchesChoice = filter === "all" || state.choices[card.id] === filter;
+    return matchesSearch && matchesChoice;
+  });
+  const container = $("#handoff-cards");
   container.replaceChildren();
-  const categories = appState.data.categories.slice(0, 5);
-  const fallbackItems = appState.items.slice(0, 5).map((item) => ({ label: item.label, sizeGb: item.physicalGb || item.sizeGb }));
-  (categories.length ? categories : fallbackItems).forEach((category, index) => {
-    const bar = el("i");
-    bar.style.setProperty("--stack", CATEGORY_COLORS[index % CATEGORY_COLORS.length]);
-    const label = el("span", "", category.label.length > 13 ? `${category.label.slice(0, 12)}…` : category.label);
-    const size = el("b", "", `${roundGb(category.sizeGb)}GB`);
-    bar.append(label, size);
-    container.append(bar);
-  });
+  visible.forEach((card) => container.append(renderCard(card).fragment));
+  $("#empty-state").hidden = visible.length > 0;
+  renderCounts();
 }
 
-function renderCapacity() {
-  const { categories, totalAllocated, coverage } = appState.data;
-  $("#total-gb").textContent = totalAllocated > 0 ? roundGb(totalAllocated) : "未取得";
-  $("#tree-total").textContent = totalAllocated > 0 ? `${roundGb(totalAllocated)} GB` : "未取得";
-  $("#scope-note").textContent = `${coverage}。全体の数字はallocated（実際に確保された容量）です。親子の分類は重ねて足していません。`;
-  $("#data-state").textContent = "実測要約";
-  $("#data-state").classList.add("ready");
-  $("#disk-capacity").textContent = roundGb(appState.data.diskCapacityGb);
-  $("#disk-used").textContent = roundGb(appState.data.diskUsedGb);
-  $("#disk-free").textContent = roundGb(appState.data.currentMacFreeGb);
-  $("#disk-measured").textContent = appState.data.diskMeasuredAt;
-
-  const totalForCategories = categories.reduce((sum, item) => sum + item.sizeGb, 0) || 1;
-  const bar = $("#category-bar");
-  const legend = $("#category-legend");
-  const tree = $("#storage-tree");
-  bar.replaceChildren();
-  legend.replaceChildren();
-  tree.replaceChildren();
-  categories.slice(0, 7).forEach((category, index) => {
-    const color = CATEGORY_COLORS[index % CATEGORY_COLORS.length];
-    const segment = el("span");
-    segment.style.flex = String(category.sizeGb / totalForCategories);
-    segment.style.setProperty("--segment", color);
-    segment.title = `${category.label} ${roundGb(category.sizeGb)}GB`;
-    bar.append(segment);
-
-    const legendItem = el("div");
-    const dot = el("i");
-    dot.style.setProperty("--segment", color);
-    legendItem.append(dot, el("span", "", category.label), el("b", "", `${roundGb(category.sizeGb)}GB`));
-    legend.append(legendItem);
-
-    const treeItem = el("li");
-    treeItem.append(el("span", "", category.label), el("b", "", `${roundGb(category.sizeGb)}GB`));
-    tree.append(treeItem);
-  });
-  renderHeroStack();
-}
-
-function renderMetadata() {
-  const data = appState.data;
-  $("#meta-source").textContent = data.sourceId;
-  $("#feedback-source-id").textContent = data.sourceId;
-  $("#meta-measured").textContent = data.generatedAt;
-  $("#meta-gb").textContent = data.gbDefinition;
-  $("#meta-population").textContent = data.coverage;
-  $("#meta-limitations").textContent = data.limitations;
-  const free = data.currentMacFreeGb > 0 ? roundGb(data.currentMacFreeGb) : "未取得";
-  $("#meta-current-free").textContent = free;
-  $("#current-free-inline").textContent = free;
-}
-
-function renderBudgetLabels() {
-  const budget = appState.recommendedBudgetGb;
-  const target = appState.targetCapacityGb;
-  const reserve = Math.max(0, target - budget);
-  const budgetPercent = Math.min(100, (budget / target) * 100);
-  $("#hero-budget").textContent = roundGb(budget);
-  $("#hero-reserve").textContent = roundGb(reserve);
-  $("#hero-budget-marker").style.left = `${budgetPercent}%`;
-  $("#gauge-budget-line").style.left = `${budgetPercent}%`;
-  $("#gauge-safe").style.width = `${budgetPercent}%`;
-  $("#gauge-budget-label").textContent = `目安 ${roundGb(budget)}GB`;
-  $("#budget-gauge").setAttribute("aria-valuemax", String(target));
-}
-
-function itemCard(item) {
-  const card = el("article", "item-card");
-  card.dataset.itemId = item.id;
-  const main = el("div");
-  const top = el("div", "item-top");
-  const size = el("div", "item-size");
-  size.append(document.createTextNode(roundGb(item.sizeGb)), el("small", "", "GB・logical"));
-
-  const body = el("div");
-  const nameRow = el("div", "item-name-row");
-  nameRow.append(el("h3", "", item.label));
-  const badges = el("div", "badges");
-  badges.append(el("span", "badge", priorityLabel(item.priority)));
-  const level = recentLevel(item.recentSignal);
-  badges.append(el("span", `badge ${level}`, recentLabel(item.recentSignal)));
-  badges.append(el("span", "badge", `確度：${item.confidence}`));
-  if (item.original) badges.append(el("span", "badge lock", "元素材・整理不可"));
-  else if (item.canRedownload === false) badges.append(el("span", "badge lock", "再取得不可・整理不可"));
-  const idDetails = el("details", "item-id-details");
-  idDetails.append(el("summary", "", "識別ID"), el("code", "item-id", item.id));
-  nameRow.append(badges, idDetails);
-
-  const evidence = el("div", "item-evidence");
-  const basis = el("div", "evidence-box");
-  basis.append(el("span", "", "最近使った手がかり"), el("p", "", item.signalBasis));
-  const reason = el("div", "evidence-box");
-  reason.append(el("span", "", "初期提案の理由"), el("p", "", item.reasons[0] || "本人の判断を待つため保留"));
-  evidence.append(basis, reason);
-
-  const notes = el("div", "item-notes");
-  item.cautions.slice(0, 2).forEach((note) => notes.append(el("span", "", note)));
-  if (item.canRedownload === true) notes.append(el("span", "", "再取得できる可能性あり"));
-  if (item.canRedownload === false) notes.append(el("span", "", "再取得できない"));
-  body.append(nameRow, evidence, notes);
-  top.append(size, body);
-  main.append(top);
-
-  const picker = el("div", "action-picker");
-  ACTIONS.forEach((action) => {
-    const button = el("button", appState.choices[item.id] === action ? "active" : "", ACTION_LABELS[action]);
-    button.type = "button";
-    button.dataset.action = action;
-    button.dataset.itemId = item.id;
-    if (action === "review" && item.protected) {
-      button.disabled = true;
-      button.title = item.original ? "元素材なので整理候補にできません。元Macに保管または保留で判断してください。" : "再取得できないため整理候補にできません。元Macに保管または保留で判断してください。";
-      button.setAttribute("aria-label", `${ACTION_LABELS[action]}（${button.title}）`);
-    }
-    picker.append(button);
-  });
-  card.append(main, picker);
-  return card;
-}
-
-function filteredItems() {
-  const query = $("#search").value.trim().toLowerCase();
-  const filter = $("#filter-action").value;
-  const sort = $("#sort-order").value;
-  let items = appState.items.filter((item) => {
-    const actionMatch = filter === "all" || appState.choices[item.id] === filter;
-    const haystack = [item.label, item.signalBasis, ...item.reasons, ...item.cautions].join(" ").toLowerCase();
-    return actionMatch && (!query || haystack.includes(query));
-  });
-  if (sort === "recent") {
-    const score = { strong: 3, mid: 2, weak: 1 };
-    items.sort((a, b) => score[recentLevel(b.recentSignal)] - score[recentLevel(a.recentSignal)] || b.sizeGb - a.sizeGb);
-  } else if (sort === "recommended") {
-    const score = { move: 4, keep: 3, hold: 2, review: 1 };
-    items.sort((a, b) => score[b.recommendation] - score[a.recommendation] || b.sizeGb - a.sizeGb);
-  } else {
-    items.sort((a, b) => b.sizeGb - a.sizeGb);
-  }
-  return items;
-}
-
-function renderItems() {
-  const items = filteredItems();
-  const list = $("#item-list");
-  list.replaceChildren(...items.map(itemCard));
-  $("#empty-state").hidden = items.length > 0;
-}
-
-function summary() {
-  const counts = Object.fromEntries(ACTIONS.map((action) => [action, 0]));
-  const gb = Object.fromEntries(ACTIONS.map((action) => [action, 0]));
-  appState.items.forEach((item) => {
-    const action = appState.choices[item.id] || "hold";
-    counts[action] += 1;
-    gb[action] += item.sizeGb;
-  });
-  return { counts, gb };
+function renderCounts() {
+  const counts = Object.fromEntries(CHOICES.map((choice) => [choice, Object.values(state.choices).filter((value) => value === choice).length]));
+  $("#included-count").textContent = counts.include;
+  $("#feedback-included").textContent = counts.include;
+  $("#feedback-excluded").textContent = counts.exclude;
+  $("#feedback-held").textContent = counts.hold;
 }
 
 function renderSummary() {
-  const { counts, gb } = summary();
-  const selected = gb.move;
-  const target = appState.targetCapacityGb;
-  const budget = appState.recommendedBudgetGb;
-  const selectedPercent = Math.min(100, (selected / target) * 100);
-  $("#selected-gb").textContent = roundGb(selected);
-  $("#hero-selected").textContent = roundGb(selected);
-  $("#hero-target-remaining").textContent = roundGb(Math.max(0, target - selected));
-  $("#preview-gb").textContent = roundGb(selected);
-  $("#budget-gauge").setAttribute("aria-valuenow", String(selected.toFixed(2)));
-  $("#gauge-fill").style.width = `${selectedPercent}%`;
-  $("#hero-budget-fill").style.width = `${selectedPercent}%`;
-  $("#gauge-fill").className = `gauge-fill${selected > target ? " danger" : selected > budget ? " warn" : ""}`;
-  $("#budget-status").textContent = selected > target
-    ? `104GBを${roundGb(selected - target)}GB超えています`
-    : selected > budget
-      ? `目安を${roundGb(selected - budget)}GB超えています`
-      : `目安まで${roundGb(budget - selected)}GB`;
-  ACTIONS.forEach((action) => {
-    $(`#count-${action}`).textContent = String(counts[action]);
-  });
-
-  const bars = $("#preview-bars");
-  const countList = $("#preview-counts");
-  bars.replaceChildren();
-  countList.replaceChildren();
-  const totalGb = Object.values(gb).reduce((sum, value) => sum + value, 0) || 1;
-  ACTIONS.forEach((action) => {
-    const bar = el("i");
-    bar.style.flex = String(gb[action] / totalGb);
-    bar.style.setProperty("--bar", ACTION_COLORS[action]);
-    bars.append(bar);
-    const row = el("li");
-    const label = el("span");
-    const dot = el("span", `choice-dot ${action}`);
-    label.append(dot, document.createTextNode(` ${ACTION_LABELS[action]}`));
-    row.append(label, el("b", "", `${counts[action]}件・${roundGb(gb[action])}GB`));
-    countList.append(row);
-  });
-}
-
-function renderWorkChoices() {
-  $$("[data-work-id]").forEach((lane) => {
-    const choice = appState.workChoices[lane.dataset.workId] || "undecided";
-    lane.querySelectorAll("button[data-work-action]").forEach((button) => {
-      const active = button.dataset.workAction === choice;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  });
-}
-
-function setWorkChoice(workId, action) {
-  if (!(workId in WORK_DEFAULTS) || !WORK_ACTIONS.includes(action)) return;
-  appState.workChoices[workId] = action;
-  persistWorkChoices();
-  renderWorkChoices();
-}
-
-function setChoice(itemId, action) {
-  const item = appState.items.find((entry) => entry.id === itemId);
-  if (!item || !ACTIONS.includes(action)) return;
-  if (action === "review" && item.protected) {
-    showToast(item.original ? "元素材は整理候補にできません。元Macに保管または保留を選んでください。" : "再取得できないため整理候補にできません。元Macに保管または保留を選んでください。", true);
-    return;
-  }
-  appState.choices[itemId] = action;
-  persistChoices();
-  renderItems();
-  renderSummary();
-}
-
-function resetRecommended() {
-  appState.items.forEach((item) => {
-    appState.choices[item.id] = item.recommendation === "review" && item.protected ? (item.original ? "keep" : "hold") : item.recommendation;
-  });
-  appState.workChoices = { ...WORK_DEFAULTS };
-  persistChoices();
-  persistWorkChoices();
-  renderItems();
-  renderWorkChoices();
-  renderSummary();
-  showToast("AI常設向けの初期提案へ戻しました。");
+  const summary = state.data.summary;
+  const packSize = formatBytes(summary.pack_logical_bytes);
+  $("#hero-pack-size").textContent = packSize;
+  $("#pack-size").textContent = packSize;
+  $("#pack-files").textContent = formatCount(summary.pack_file_count);
+  const prepared = state.data.migration.pack_prepared === true;
+  $("#pack-status").textContent = prepared ? "持ち出し用パックを準備済み" : "軽量パックを準備中";
+  $("#pack-status-card").classList.toggle("pack-ready", prepared);
+  $("#meta-generated").textContent = state.data.generatedAt;
+  $("#meta-source").textContent = state.data.sourceId;
+  $("#meta-gb").textContent = state.data.gbDefinition;
+  $("#meta-coverage").textContent = state.data.coverage;
+  $("#meta-limitations").textContent = state.data.limitations;
 }
 
 function feedbackPayload() {
-  const { gb } = summary();
   return {
-    schema_version: "1.0",
-    source_id: appState.data.sourceId,
-    created_at_jst: new Intl.DateTimeFormat("sv-SE", {
-      timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", second: "2-digit",
-    }).format(new Date()).replace(" ", "T") + "+09:00",
-    target_capacity_gb: appState.targetCapacityGb,
-    target_capacity_measured: appState.data.targetMeasured,
-    recommended_budget_gb: appState.recommendedBudgetGb,
-    selected_move_gb: Number(gb.move.toFixed(3)),
-    work_choices: Object.keys(WORK_DEFAULTS).map((id) => ({ id, choice: appState.workChoices[id] || "undecided" })),
-    choices: appState.items.map((item) => ({ id: item.id, choice: appState.choices[item.id] || "hold" })),
-    comment: $("#free-comment").value.trim(),
+    schema_version: "3.0",
+    source_id: state.data.sourceId,
+    choices: Object.fromEntries(state.cards.map((card) => [card.id, state.choices[card.id]])),
+    free_comment: $("#free-comment").value.trim(),
+    note: "削除・転送・設定変更・定期処理の開始は実行していません",
   };
 }
 
 function feedbackText(payload) {
   const lines = [
-    "Mac miniへ移すデータの判断結果です。",
+    "Mac miniへの引継ぎ内容を確認しました。",
     `出典ID: ${payload.source_id}`,
-    `移す合計: ${roundGb(payload.selected_move_gb)}GB / 目安${roundGb(payload.recommended_budget_gb)}GB / 本人申告104GB`,
     "",
-    "選択:",
-    ...payload.choices.map((choice) => `- ${choice.id}: ${ACTION_LABELS[choice.choice]}`),
+    ...Object.entries(payload.choices).map(([id, choice]) => `- ${id}: ${CHOICE_LABELS[choice]}`),
     "",
-    "Mac miniへ残すAIの仕事:",
-    ...payload.work_choices.map((choice) => `- ${choice.id}: ${WORK_ACTION_LABELS[choice.choice]}`),
+    `追加したいもの・コメント: ${payload.free_comment || "なし"}`,
+    "",
+    "削除・転送・設定変更・定期処理の開始は実行していません。",
   ];
-  if (payload.comment) lines.push("", "コメント:", payload.comment);
-  lines.push("", "※この選択時点では、削除・転送は実行していません。");
   return lines.join("\n");
 }
 
+function showStatus(message, error = false) {
+  const node = $("#status-message");
+  node.textContent = message;
+  node.style.color = error ? "#b04458" : "#15815e";
+}
+
 async function copyFeedback() {
-  const output = feedbackText(feedbackPayload());
   try {
-    await navigator.clipboard.writeText(output);
+    await navigator.clipboard.writeText(feedbackText(feedbackPayload()));
+    showStatus("この会話へ貼り付ける文をコピーしました。");
   } catch {
-    const helper = document.createElement("textarea");
-    helper.value = output;
-    helper.style.position = "fixed";
-    helper.style.opacity = "0";
-    document.body.append(helper);
-    helper.select();
-    const copied = document.execCommand("copy");
-    helper.remove();
-    if (!copied) throw new Error("copy failed");
+    showStatus("コピーできませんでした。JSONダウンロードを使ってください。", true);
   }
-  showToast("この会話へ返す文をコピーしました。");
 }
 
 function downloadFeedback() {
-  const payload = feedbackPayload();
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const blob = new Blob([`${JSON.stringify(feedbackPayload(), null, 2)}\n`], { type: "application/json" });
   const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `mac-mini-storage-choices-${payload.source_id}.json`;
-  document.body.append(link);
-  link.click();
-  link.remove();
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `mac-mini-handoff-feedback-${state.data.sourceId}.json`;
+  anchor.click();
   URL.revokeObjectURL(url);
-  showToast("判断結果のJSONをダウンロードしました。");
+  showStatus("判断結果のJSONをダウンロードしました。");
 }
 
-function showToast(message, warning = false) {
-  const toast = $("#toast");
-  toast.textContent = message;
-  toast.style.color = warning ? "#ffb0a8" : "#73d7b5";
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => { toast.textContent = ""; }, 5000);
-}
-
-function bindEvents() {
-  $("#item-list").addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-action]");
-    if (button) setChoice(button.dataset.itemId, button.dataset.action);
+function bindControls() {
+  $("#search").addEventListener("input", refreshCards);
+  $("#filter-choice").addEventListener("change", refreshCards);
+  $("#reset-recommended").addEventListener("click", () => {
+    state.choices = Object.fromEntries(state.cards.map((card) => [card.id, card.defaultChoice]));
+    saveChoices();
+    refreshCards();
+    showStatus("最初の推奨状態に戻しました。");
   });
-  $(".work-lanes").addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-work-action]");
-    const lane = button?.closest("[data-work-id]");
-    if (button && lane) setWorkChoice(lane.dataset.workId, button.dataset.workAction);
+  $("#free-comment").addEventListener("input", (event) => {
+    try { localStorage.setItem(commentKey(), event.target.value); } catch { /* 保存不可でも入力は残る */ }
   });
-  ["#search", "#filter-action", "#sort-order"].forEach((selector) => {
-    $(selector).addEventListener(selector === "#search" ? "input" : "change", renderItems);
-  });
-  $("#reset-recommended").addEventListener("click", resetRecommended);
   $("#copy-feedback").addEventListener("click", copyFeedback);
   $("#download-feedback").addEventListener("click", downloadFeedback);
-  $("#free-comment").addEventListener("input", (event) => {
-    try { localStorage.setItem(commentKey(), event.target.value); } catch { /* 保存不可でも記入内容は維持 */ }
-  });
 }
 
-function renderAll() {
-  renderCapacity();
-  renderMetadata();
-  renderBudgetLabels();
-  renderWorkChoices();
-  renderItems();
-  renderSummary();
-}
-
-function renderLoadError(error) {
-  console.error(error);
-  $("#data-state").textContent = "データ未取得";
-  $("#scope-note").textContent = "公開用の要約データを取得できませんでした。ページを再読み込みしてください。";
-  $("#item-list").replaceChildren();
-  $("#empty-state").hidden = false;
-  $("#empty-state").textContent = "容量データを読み込めませんでした。選択はまだできません。";
-}
-
-async function init() {
-  bindEvents();
+async function start() {
   try {
     const response = await fetch(DATA_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error(`data fetch failed: ${response.status}`);
-    const raw = await response.json();
-    appState.data = normalizeData(raw);
-    appState.items = appState.data.items;
-    appState.targetCapacityGb = appState.data.targetCapacity;
-    appState.recommendedBudgetGb = appState.data.recommendedBudget;
-    applyInitialChoices();
-    renderAll();
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    state.data = normalizeData(await response.json());
+    state.cards = state.data.cards.filter((card) => card.status !== "excluded");
+    loadState();
+    renderSummary();
+    bindControls();
+    refreshCards();
   } catch (error) {
-    renderLoadError(error);
+    $("#handoff-cards").innerHTML = `<div class="empty-state">引継ぎデータを読み込めませんでした。<br><small>${asText(error.message)}</small></div>`;
+    $("#empty-state").hidden = true;
+    showStatus("データを読み込めませんでした。再読み込みしてください。", true);
   }
 }
 
-init();
+start();

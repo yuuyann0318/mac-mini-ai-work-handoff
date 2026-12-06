@@ -1,588 +1,417 @@
 {
-  "schema_version": "1.0",
-  "generated_at_jst": "2026-12-06T17:35:50+09:00",
-  "source_id": "storage-scan-20261206T171347JST-v2",
-  "gb_definition": "1GB = 1,000,000,000 bytes（画面表示は10進GB）",
-  "coverage": "現在の利用者ホームを同一ファイルシステム内で読み取り。2,665,115ファイル、327,866フォルダをmetadata集計。仕事フォルダは957,761ファイルを用途推定した。",
-  "limitations": [
-    "492か所はmacOSの権限またはクラウドplaceholderのため取得できず、ホーム合計は読み取れた範囲です",
-    "別利用者、OS本体、外付けディスクは移行判断の集計外です",
-    "更新日時は利用の手がかりで、本人が最近使った証明や不要判定ではありません",
-    "APFS clone、hardlink、sparse、クラウドplaceholderのためlogicalと実転送量は一致しない場合があります",
-    "元Macの空き37.35GBはsnapshot時点で変動します。全体のコピーやZIPを同時に元Mac内へ作らず、小分けまたは外付けSSDへの直接コピーを推奨します",
-    "移行先104GBは本人申告で、この棚卸しでは実測していません"
-  ],
-  "user_reported_target_capacity_gb": {
-    "value": 104,
-    "measured": false,
-    "label": "移行先で空いていると本人から申告された容量"
+  "schema_version": "3.0",
+  "generated_at_jst": "2026-12-06T20:02:08+09:00",
+  "source_id": "mac-mini-settings-v3-20261206",
+  "purpose": "24時間動かすMac miniへ、文章中心のAI業務と具体的なアプリ設定を引き継ぐための復元材料",
+  "summary": {
+    "pack_name": "Mac mini復元用材料 v3",
+    "pack_logical_bytes": 1172258926,
+    "pack_file_count": 55462,
+    "archive_bytes": 362955907,
+    "archive_sha256": "886840a7c3678203f1ad41377fb571cf4cc1d962119c4469eaf49fc27c511705",
+    "photos_videos_excluded": true,
+    "photo_cloud_sync_verified": false,
+    "old_54gb_plan_status": "historical_rejected",
+    "old_54gb_plan_note": "画像素材などを含めた旧案。今回の本人意図に合わないため採用しない。",
+    "migration_status": {
+      "pack_prepared": true,
+      "copied_to_mac_mini": false,
+      "mac_mini_connected": false,
+      "reauthentication_done": false,
+      "scheduled_jobs_enabled": false
+    },
+    "safety": {
+      "media_files_in_pack": 0,
+      "representative_secret_scan_findings_in_pack": 0,
+      "secret_scan_limit": "認証ファイルを除外し、代表的なkey/token/password/webhook形式を機械検査。秘密情報が一切ないことの完全保証ではない。",
+      "raw_authentication_files_included": false,
+      "raw_device_database_included": false,
+      "financial_live_state_included": false,
+      "ds_store_files_in_pack": 0
+    },
+    "payload_logical_bytes": 1155683022,
+    "payload_file_count": 55460,
+    "root_metadata_file_count": 2,
+    "count_definition": "package全量はpayloadとroot README/MANIFESTの合計。カードと群はmanifestのpayload集計。",
+    "manifest_sha256": "c363172f9627d8b2779ce409b31008cf45c988ca2f6b7a647f5d34bac8b8e642"
   },
-  "totals": {
-    "current_mac_data_volume_capacity_gb": 994.663,
-    "current_mac_data_volume_used_gb": 957.313,
-    "home_readable_allocated_gb": 720.269,
-    "home_readable_logical_gb": 721.698,
-    "current_mac_data_volume_available_gb": 37.349,
-    "data_volume_measured_at_jst": "2026-12-06T17:13:47+09:00",
-    "recommended_initial_selection_logical_gb": 54.107089779,
-    "recommended_budget_gb": 60,
-    "target_headroom_after_budget_gb": 44
+  "status_labels": {
+    "prepared": "引継ぎパックに準備済み",
+    "reinstall": "新Macで再インストール",
+    "manual_restore": "新Macで手動復元",
+    "cloud_restore": "ログイン後にクラウド復元",
+    "reauthenticate": "再ログインが必要",
+    "hold": "接続後に確認",
+    "reference_only": "手順だけ準備",
+    "excluded": "今回移さない"
   },
-  "categories": [
+  "cards": [
     {
-      "id": "workspace",
-      "label": "業務プロジェクト",
-      "allocated_size_gb": 251.912
+      "id": "ai-foundation",
+      "category": "AIの土台",
+      "product_or_work": "Codex・Claude Codeのルール、skills、memory",
+      "now": "CodexとClaude Codeが毎回読む共通ルール、本人用skills、案件判断のmemoryで仕事の進め方を揃えている。",
+      "transfer_contents": "共通ルール、Codex側skillと参照先のClaude側原本skill、memory索引と本文、引継ぎ監査の説明を収録。旧棚卸しでAI履歴・設定に分類した大容量領域は丸ごと収録しない。",
+      "restores": "AIが本人の禁止事項、文章方針、検収方法、過去の判断を参照する材料。",
+      "new_mac_actions": [
+        "ChatGPT/CodexとClaude Codeを再インストール",
+        "公式の方法で再ログイン",
+        "収録した設定要約を見てplugin・MCPを再接続",
+        "新Mac上の実パスに合わせて参照先を確認"
+      ],
+      "status": "prepared",
+      "default_choice": "include",
+      "evidence_level": "ローカル実ファイルをコピーしSHA-256作成済み",
+      "logical_bytes": 3912364,
+      "file_count": 457,
+      "exclusions": [
+        "旧AI履歴・設定領域の丸ごとコピー",
+        "OAuth",
+        "token",
+        "cookie",
+        "生のCodex設定",
+        "skillの参考画像"
+      ],
+      "notes": [
+        "日記・memory・文章ナレッジは入るが、過去AI会話原本が全部戻るわけではない。ファイル収録と、新Macでログイン・外部接続まで動くことも別。"
+      ],
+      "status_label": "引継ぎパックに準備済み"
     },
     {
-      "id": "desktop",
-      "label": "デスクトップ保管",
-      "allocated_size_gb": 185.042
+      "id": "obsidian-knowledge",
+      "category": "文章ナレッジ",
+      "product_or_work": "Obsidianの本人ボイス、事業知識、決定、タスク記録",
+      "now": "SNS、ローンチ、文章制作、会議、日報などの判断根拠を文章で検索して使っている。",
+      "transfer_contents": "Markdown、JSON、JSONLなど文章中心の知識を収録。会話添付は説明ノートだけを収録。",
+      "restores": "本人らしい文章、過去の指摘、事業判断、タスクの経緯を検索する材料。",
+      "new_mac_actions": [
+        "Obsidianを再インストール",
+        "Vaultとしてこの文章フォルダを開く",
+        "除外した派生catalogを新Macで再生成",
+        "添付へのリンクは必要なものだけクラウド側で確認"
+      ],
+      "status": "prepared",
+      "default_choice": "include",
+      "evidence_level": "文章ファイルを実コピーしSHA-256作成済み",
+      "logical_bytes": 692439365,
+      "file_count": 33977,
+      "exclusions": [
+        "写真",
+        "動画",
+        "音声",
+        "画像",
+        "巨大な派生catalog",
+        "代表的な秘密値パターンへ該当したファイル"
+      ],
+      "notes": [
+        "写真の自動同期は本人認識であり、この作業では実機確認していない。"
+      ],
+      "status_label": "引継ぎパックに準備済み"
     },
     {
-      "id": "library",
-      "label": "アプリの支援データ",
-      "allocated_size_gb": 96.187
+      "id": "meeting-transcripts",
+      "category": "会議・録音",
+      "product_or_work": "録音・会議knowledge pipeline",
+      "now": "録音や会議から時刻付き文字起こしを作り、Obsidianで根拠として検索する。",
+      "transfer_contents": "pipelineコード、schema、テスト、現在の文字起こし、reviewとrender用stateを収録。",
+      "restores": "過去の会議内容を文章で検索し、今後の文字起こし処理を再構築する材料。",
+      "new_mac_actions": [
+        "Python環境と必要な文字起こし依存を確認",
+        "Vaultの新しい場所を設定",
+        "原音の保管先は元Macまたはクラウドのまま参照",
+        "定期実行せず、まず1件を外部送信なしで試す"
+      ],
+      "status": "prepared",
+      "default_choice": "include",
+      "evidence_level": "コード・文字起こし・現行stateを実コピー済み",
+      "logical_bytes": 258229128,
+      "file_count": 20493,
+      "exclusions": [
+        "元の音声",
+        "元の動画",
+        "受信箱のメディア",
+        "過去backup",
+        "実行log"
+      ],
+      "notes": [
+        "文章の文字起こしは入るが、音声・動画は入らない。"
+      ],
+      "status_label": "引継ぎパックに準備済み"
     },
     {
-      "id": "documents",
-      "label": "書類と過去の作業",
-      "allocated_size_gb": 73.798
+      "id": "task-journal",
+      "category": "記録",
+      "product_or_work": "Codex・Claude Code共通のタスク日記",
+      "now": "実行した仕事、結果、根拠、修正履歴を1タスク1記録で残している。",
+      "transfer_contents": "記録コード、events、render state、同期・検索に必要な現在の設定を収録。",
+      "restores": "過去の仕事と判断の履歴を失わず、次のAI作業へつなぐ材料。",
+      "new_mac_actions": [
+        "参照する会話ログの場所を新Macに合わせる",
+        "Vaultの場所を設定",
+        "既存eventを変更せずcheckを実行",
+        "正常確認後に新しい記録を1件だけ試す"
+      ],
+      "status": "prepared",
+      "default_choice": "include",
+      "evidence_level": "現行eventsとコードを実コピー済み",
+      "logical_bytes": 180742771,
+      "file_count": 76,
+      "exclusions": [
+        "過去backup群",
+        "lock",
+        "実行証拠の大量複製"
+      ],
+      "notes": [
+        "コピーしたstateをそのまま同時書込みせず、旧Mac側との二重運用を避ける。"
+      ],
+      "status_label": "引継ぎパックに準備済み"
     },
     {
-      "id": "movies",
-      "label": "動画ライブラリ",
-      "allocated_size_gb": 21.237
+      "id": "sns-tools",
+      "category": "SNS",
+      "product_or_work": "Threads日次生成、Reel Daily、Instagram AI Radar",
+      "now": "Threadsの候補生成、リール調査、Instagram監視候補を定期または手動で作る。",
+      "transfer_contents": "3アプリのコード、README、テスト、依存manifest、設定例、非メディアの小さいstate/dataを収録。",
+      "restores": "SNSの調査と文章候補を作る仕組みの再構築材料。",
+      "new_mac_actions": [
+        "Node.jsを再導入",
+        "config.exampleから新Mac用設定を作る",
+        "Googleや外部サービスは正規再ログイン",
+        "送信なしのpreviewを確認してから定期実行を1件ずつ判断"
+      ],
+      "status": "prepared",
+      "default_choice": "include",
+      "evidence_level": "実プロジェクトのREADMEとmanifestに沿ってコードを実コピー済み",
+      "logical_bytes": 18802155,
+      "file_count": 314,
+      "exclusions": [
+        "写真・動画・画像素材",
+        "実config",
+        "secret",
+        "log",
+        "node_modules",
+        "外部アカウント"
+      ],
+      "notes": [
+        "コードのみで、ログインと定期配信は別。"
+      ],
+      "status_label": "引継ぎパックに準備済み"
     },
     {
-      "id": "ai_history",
-      "label": "AIの履歴と設定",
-      "allocated_size_gb": 21.31
+      "id": "launch-tool",
+      "category": "ローンチ",
+      "product_or_work": "セミナーローンチ運用ツール",
+      "now": "Google スプレッドシートとApps Scriptで、工程・担当・期限・KPI・履歴を管理する。",
+      "transfer_contents": "Apps Scriptのコード、画面HTML、schema、テスト、運用手順を収録。",
+      "restores": "ローンチ進行表の仕組みを再編集・保守する材料。",
+      "new_mac_actions": [
+        "Googleアカウントへ再ログイン",
+        "対象スプレッドシートの権限を確認",
+        "Apps Scriptの接続先を確認",
+        "ローカルコードと本番版の差分を確認してから編集"
+      ],
+      "status": "prepared",
+      "default_choice": "include",
+      "evidence_level": "コードと運用文書を実コピー済み",
+      "logical_bytes": 160099,
+      "file_count": 18,
+      "exclusions": [
+        "Google認証",
+        "接続先IDを含むローカル設定",
+        "検証スクリーンショット"
+      ],
+      "notes": [
+        "本番スプレッドシート自体はGoogle側。ローカルコピーだけでは動作しない。"
+      ],
+      "status_label": "引継ぎパックに準備済み"
     },
     {
-      "id": "other",
-      "label": "写真・模型・各種キャッシュ等",
-      "allocated_size_gb": 70.782
+      "id": "reports-invoices",
+      "category": "日報・請求",
+      "product_or_work": "LINE資金日報と請求書オートメーカー",
+      "now": "資金状況の確認手順と、明細から請求書PDFを作るローカルアプリを使っている。",
+      "transfer_contents": "コード、設定例、計算ルール、テスト、ローカル画面を収録。",
+      "restores": "日報と請求集計の仕組みを再構築する材料。",
+      "new_mac_actions": [
+        "Python/Node.jsを確認",
+        "本人情報と振込先を新Macで設定",
+        "LINEや金融サービスは正規再ログイン",
+        "金額を送信せずpreviewと計算テストを実行"
+      ],
+      "status": "prepared",
+      "default_choice": "include",
+      "evidence_level": "コードと設定例を実コピー済み",
+      "logical_bytes": 1111042,
+      "file_count": 107,
+      "exclusions": [
+        "金融の実state",
+        "請求先個人情報",
+        "生成PDF",
+        "token",
+        "LINE送信履歴"
+      ],
+      "notes": [
+        "コードのみで記録・認証は別。金融stateは安全のため初回パックへ入れない。"
+      ],
+      "status_label": "引継ぎパックに準備済み"
+    },
+    {
+      "id": "ai-office-observer",
+      "category": "AI常設",
+      "product_or_work": "AI Office observer",
+      "now": "このMacのCodex稼働を観測し、安全な項目だけを30秒周期で画面へ反映する。",
+      "transfer_contents": "observerコード、テスト、安全な仕事ラベル、動作説明を収録。",
+      "restores": "Mac miniでAIの稼働状況を表示する観測処理の再構築材料。",
+      "new_mac_actions": [
+        "公開先の認証をKeychainへ新規登録",
+        "dry-runで公開項目だけか確認",
+        "旧Mac側を止めた後に1回送信を確認",
+        "確認後だけ定期実行を登録"
+      ],
+      "status": "prepared",
+      "default_choice": "include",
+      "evidence_level": "runtimeコードと安全enumを実コピー済み",
+      "logical_bytes": 259041,
+      "file_count": 12,
+      "exclusions": [
+        "認証secret",
+        "actor名の私有state",
+        "session識別子",
+        "現在のhealth state"
+      ],
+      "notes": [
+        "常駐登録と外部送信は今回未実施。"
+      ],
+      "status_label": "引継ぎパックに準備済み"
+    },
+    {
+      "id": "mx-ergo-s",
+      "category": "マウス",
+      "product_or_work": "Logi Options+ / MX ERGO S",
+      "now": "上側サイドボタンで左のデスクトップ、下側サイドボタンで右のデスクトップへ移動する。グローバルと7つのアプリ別設定で同じ割当。",
+      "transfer_contents": "8プロファイルの割当、ポインタ62%、スクロール64%、標準方向、水平スクロールONの確認表を収録。生DBは収録しない。",
+      "restores": "ボタン割当とPoint & Scrollを同じ状態へ戻すための確認表。",
+      "new_mac_actions": [
+        "MX ERGO SをBluetoothで新Macへペアリング",
+        "Logi Options+を再インストール",
+        "Logi IDでログインして互換バックアップを復元。無ければ確認表で手動設定",
+        "アクセシビリティ、入力監視、Bluetooth、ログイン項目を許可",
+        "物理ボタンで左・右へ移動するか確認"
+      ],
+      "status": "manual_restore",
+      "default_choice": "include",
+      "evidence_level": "Logi Options+ 3.0.1033036の実画面記録と設定DBを照合済み",
+      "logical_bytes": 1450,
+      "file_count": 1,
+      "exclusions": [
+        "機器serial",
+        "host名",
+        "Logiアカウント状態",
+        "生の設定DB"
+      ],
+      "notes": [
+        "Logitech公式では、ボタン、Point & Scroll、アプリ別設定はクラウドバックアップ対象。FlowとOptions+アプリ設定は対象外。Bluetooth接続と設定復元は別。"
+      ],
+      "official_sources": [
+        "https://support.logi.com/hc/en-001/articles/360023205374-Backup-device-settings-to-the-cloud-in-Logitech-Options",
+        "https://support.logi.com/hc/en-001/articles/1500005514962-Logi-Options-permissions-on-macOS",
+        "https://support.logi.com/hc/en-us/articles/25066408771479-Getting-Started-MX-Ergo-S"
+      ],
+      "status_label": "新Macで手動復元"
+    },
+    {
+      "id": "mac-keyboard-ime",
+      "category": "Macの入力",
+      "product_or_work": "キーボード、日本語入力、文字置換、デスクトップ左右ショートカット",
+      "now": "有効な入力はABCとApple日本語ローマ字。Control＋左/右のデスクトップ移動が有効。文字置換は2件あるが内容は公開しない。",
+      "transfer_contents": "現在有効な入力方式、文字置換件数、左右移動ショートカットのサニタイズ済み確認表を収録。",
+      "restores": "文章入力とマウスの左右移動が噛み合う設定を確認する材料。",
+      "new_mac_actions": [
+        "ABCとApple日本語ローマ字を有効化",
+        "文字置換・ユーザ辞書は同期後に件数と実入力を確認",
+        "Control＋左/右を確認",
+        "旧azooKeySafeは現在の有効入力ではないため自動復元しない"
+      ],
+      "status": "reference_only",
+      "default_choice": "include",
+      "evidence_level": "現在のmacOS defaultsを値非公開で読取確認",
+      "logical_bytes": 658,
+      "file_count": 1,
+      "exclusions": [
+        "文字置換の本文",
+        "ユーザ辞書の本文",
+        "旧IMEバイナリ",
+        "古い診断backup"
+      ],
+      "notes": [
+        "辞書の同期状態と実入力は新Macで確認が必要。"
+      ],
+      "status_label": "手順だけ準備"
+    },
+    {
+      "id": "scheduled-jobs",
+      "category": "定期実行",
+      "product_or_work": "業務の定期処理一覧",
+      "now": "SNS、記録、調査、日報、AI Officeなど複数のjobが登録されているが、登録・PID・最終終了値は成功保証ではない。",
+      "transfer_contents": "業務projectを参照するjobの名前、時刻、元Macでの登録状態を一覧として収録。plistを自動登録しない。",
+      "restores": "何を何時に動かしていたか確認し、必要なものだけ順次切り替える材料。",
+      "new_mac_actions": [
+        "停止済みjobを再開しない",
+        "コード・認証・外部DBを個別確認",
+        "旧Macを止めてから新Macで1回だけ実行",
+        "結果確認後に必要なjobだけ有効化"
+      ],
+      "status": "hold",
+      "default_choice": "hold",
+      "evidence_level": "登録、PID、last exitを分離して収録",
+      "logical_bytes": 21286,
+      "file_count": 1,
+      "exclusions": [
+        "自動登録",
+        "自動起動",
+        "token",
+        "環境変数の値"
+      ],
+      "notes": [
+        "37件を一括で有効化しない。今回scheduled_jobs_enabled=false。"
+      ],
+      "status_label": "接続後に確認"
+    },
+    {
+      "id": "photos-videos",
+      "category": "今回移さない",
+      "product_or_work": "写真、動画、音声、画像素材、動画編集素材",
+      "now": "本人認識では写真・動画は自動連携される。今回その同期は実機確認していない。",
+      "transfer_contents": "なし",
+      "restores": "なし",
+      "new_mac_actions": [
+        "必要になった案件だけ、同期先または元Macから確認"
+      ],
+      "status": "excluded",
+      "default_choice": "exclude",
+      "evidence_level": "パック内media 0件を検査済み",
+      "logical_bytes": 0,
+      "file_count": 0,
+      "exclusions": [
+        "写真",
+        "動画",
+        "音声",
+        "画像素材",
+        "編集元素材"
+      ],
+      "notes": [
+        "旧54GB案にも画像素材などが含まれていたが、今回の目的から除外。動画素材は旧案の収録対象ではない。"
+      ],
+      "status_label": "今回移さない"
     }
   ],
-  "items": [
-    {
-      "id": "ai-core-history",
-      "label": "AIの会話履歴・記憶・ルール（直近半年を含む）",
-      "size_gb": 18.8,
-      "logical_size_gb": 18.8,
-      "physical_size_gb": 18.82,
-      "priority_group": "ai_core",
-      "recent_signal": "strong / 最近作業根拠あり",
-      "signal_basis": "会話履歴と履歴DBは2026-12-06まで更新。本人の記憶領域とルールを含む。",
-      "confidence": "高",
-      "recommended_action": "move",
-      "reasons": [
-        "24時間動くAIが過去の判断を引き継ぐ土台",
-        "素材を移さずに履歴と記憶を残せる"
-      ],
-      "cautions": [
-        "認証情報・秘密値は移さず、新しいMacで再ログインする",
-        "会話ログには内部情報があり公開しない"
-      ],
-      "can_redownload": false,
-      "is_original_asset": false
-    },
-    {
-      "id": "ai-core-primary-rule",
-      "label": "AIが毎回読む共通ルール",
-      "size_gb": 0.000042779,
-      "logical_size_gb": 0.000042779,
-      "physical_size_gb": 0.000045056,
-      "priority_group": "ai_core",
-      "recent_signal": "strong / 現行ルール",
-      "signal_basis": "すべてのAI業務で参照する共通ルール。2026-12-02に更新。",
-      "confidence": "高（単一ファイル実測）",
-      "recommended_action": "move",
-      "reasons": [
-        "Mac miniでも本人の決まりを最初から守るために必要"
-      ],
-      "cautions": [
-        "移す前に秘密値が含まれていないか確認する"
-      ],
-      "can_redownload": false,
-      "is_original_asset": false
-    },
-    {
-      "id": "ai-core-workspace-code-state",
-      "label": "業務プロジェクトのコード・文書・状態DB",
-      "size_gb": 9.654,
-      "logical_size_gb": 9.654,
-      "physical_size_gb": 10.241,
-      "priority_group": "ai_core",
-      "recent_signal": "registered / 稼働設定あり",
-      "signal_basis": "直近90日更新が多数あり、28プロジェクトが定期実行設定から参照。登録や更新は実行成功の証明ではない。",
-      "confidence": "高（拡張子分類）",
-      "recommended_action": "move",
-      "reasons": [
-        "常設AIのコード、業務文書、状態DBを小さくまとめられる",
-        "SNSとローンチを主軸にする今後の運用へつながる"
-      ],
-      "cautions": [
-        "拡張子による分類なので、拡張子なしの重要ファイルは別の要確認枠",
-        "定期実行は移行直後に自動で有効化しない"
-      ],
-      "can_redownload": false,
-      "is_original_asset": false
-    },
-    {
-      "id": "recent-work-project-images",
-      "label": "直近半年の仕事を含む図解・サムネ・画像資産",
-      "size_gb": 19.003,
-      "logical_size_gb": 19.003,
-      "physical_size_gb": 19.12,
-      "priority_group": "recent_work",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "業務プロジェクト内の画像57,162件。直近90日に48,189件のmtime更新あり。利用実績の証明ではない。",
-      "confidence": "中",
-      "recommended_action": "move",
-      "reasons": [
-        "SNSとローンチ制作で再利用しやすい",
-        "初期推奨に入れても全体を約54GBへ抑えられる"
-      ],
-      "cautions": [
-        "動画検収の連番画像など、生成し直せる中間物も含む",
-        "移行後に本人判断で整理し、今は削除しない"
-      ],
-      "can_redownload": false,
-      "is_original_asset": false
-    },
-    {
-      "id": "recent-work-legacy-codex-core",
-      "label": "直近半年の旧作業フォルダ（文書・画像・DBのみ）",
-      "size_gb": 5.465,
-      "logical_size_gb": 5.465,
-      "physical_size_gb": 5.551,
-      "priority_group": "recent_work",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "対象は2026-06-06以降のmtime更新。動画27.02GB、依存物、生成物、圧縮物はこの枠から除外。利用実績の証明ではない。",
-      "confidence": "高（期間・拡張子分類）",
-      "recommended_action": "move",
-      "reasons": [
-        "直近半年の成果と作業根拠を残せる",
-        "動画を外すことで41.72GBから5.47GBへ絞れる"
-      ],
-      "cautions": [
-        "更新日時は必要性の証明ではない",
-        "拡張子なし2.56GBは別の要確認枠"
-      ],
-      "can_redownload": false,
-      "is_original_asset": false
-    },
-    {
-      "id": "recent-ai-generated-images",
-      "label": "AIが生成した最近の画像",
-      "size_gb": 1.185,
-      "logical_size_gb": 1.185,
-      "physical_size_gb": 1.186,
-      "priority_group": "recent_work",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "658件、mtimeの最終更新2026-12-02。利用実績の証明ではない。",
-      "confidence": "高",
-      "recommended_action": "move",
-      "reasons": [
-        "最近の制作物を引き継げる",
-        "容量が小さく初期枠へ入れやすい"
-      ],
-      "cautions": [
-        "再生成できるものと最終成果物が混在する可能性"
-      ],
-      "can_redownload": false,
-      "is_original_asset": false
-    },
-    {
-      "id": "automation-registration-metadata",
-      "label": "定期実行の設定一覧（登録はしない）",
-      "size_gb": 0.000047,
-      "logical_size_gb": 0.000047,
-      "physical_size_gb": 0.000152,
-      "priority_group": "ai_core",
-      "recent_signal": "registered / 稼働設定あり",
-      "signal_basis": "業務プロジェクトを参照する37設定・実logical 47,491 bytesを確認。35件が読み取り時点でloaded、11件にPIDあり。成功状態は未検証。",
-      "confidence": "高（設定metadata）",
-      "recommended_action": "move",
-      "reasons": [
-        "Mac miniで常設化する仕事を本人が選ぶための設計図",
-        "元MacとMac miniの二重実行を防ぐ確認に必要"
-      ],
-      "cautions": [
-        "設定ファイルを置くだけで有効化しない",
-        "移行先で1件ずつ検証し、元Mac停止後に切り替える",
-        "秘密値はこの一覧へ含めない"
-      ],
-      "can_redownload": false,
-      "is_original_asset": false
-    },
-    {
-      "id": "heavy-workspace-video-audio",
-      "label": "業務プロジェクト内の動画・音声元素材",
-      "size_gb": 124.764,
-      "logical_size_gb": 124.764,
-      "physical_size_gb": 124.799,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "16,935件。直近90日に6,670件更新。更新だけでは現在利用中と断定しない。",
-      "confidence": "高（拡張子分類）",
-      "recommended_action": "keep",
-      "reasons": [
-        "104GBへ同時には収まらない",
-        "知識参照・文章業務を先に移し、動画・音声処理は必要素材とモデルを後から追加できる"
-      ],
-      "cautions": [
-        "元素材なので削除しない",
-        "必要な案件だけSSDから追加する"
-      ],
-      "can_redownload": false,
-      "is_original_asset": true
-    },
-    {
-      "id": "heavy-desktop-archive",
-      "label": "デスクトップの大型保管データ",
-      "size_gb": 184.717,
-      "logical_size_gb": 184.717,
-      "physical_size_gb": 185.042,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "最大は動画中心の保管領域。最終更新2026-12-05だが、更新だけでは常用の証明にならない。",
-      "confidence": "高（容量）",
-      "recommended_action": "keep",
-      "reasons": [
-        "単独で移行先の申告空き104GBを超える",
-        "AI常設運用の初期コアではない"
-      ],
-      "cautions": [
-        "仕事の原本を含むため削除しない",
-        "元Macまたは外付けSSDで保管"
-      ],
-      "can_redownload": false,
-      "is_original_asset": true
-    },
-    {
-      "id": "heavy-documents-codex-media",
-      "label": "直近半年の旧作業フォルダ内の動画・音声",
-      "size_gb": 27.022,
-      "logical_size_gb": 27.022,
-      "physical_size_gb": 27.024,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "対象フォルダは2026-06-06以降のmtime更新で、動画・音声786件。利用実績の証明ではない。",
-      "confidence": "高（期間・拡張子分類）",
-      "recommended_action": "keep",
-      "reasons": [
-        "文書・画像・DBだけを先に移せば作業履歴は残る",
-        "必要な案件だけ後から選べる"
-      ],
-      "cautions": [
-        "元素材なので削除しない",
-        "初期移行後の空きを見て追加"
-      ],
-      "can_redownload": false,
-      "is_original_asset": true
-    },
-    {
-      "id": "heavy-documents-codex-support",
-      "label": "旧作業フォルダの依存物・生成物・圧縮物・未分類",
-      "size_gb": 9.229,
-      "logical_size_gb": 9.229,
-      "physical_size_gb": 9.538,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "依存物1.97GB、生成物2.93GB、圧縮物1.76GB、拡張子なし等2.56GB。",
-      "confidence": "中（名前・拡張子分類）",
-      "recommended_action": "hold",
-      "reasons": [
-        "再構築できる候補と確認が必要なデータが混在"
-      ],
-      "cautions": [
-        "一律に再取得可とは断定しない",
-        "拡張子なしは中身を確認するまで削除しない"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    },
-    {
-      "id": "heavy-other-documents",
-      "label": "会議録画・編集素材などの書類保管",
-      "size_gb": 31.684,
-      "logical_size_gb": 31.684,
-      "physical_size_gb": 31.686,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "書類領域全体73.40GBから旧作業フォルダ41.72GBを除いた容量。",
-      "confidence": "中",
-      "recommended_action": "keep",
-      "reasons": [
-        "会議録画・編集素材が中心",
-        "AI常設運用では文字起こしや状態DBを優先"
-      ],
-      "cautions": [
-        "原本の可能性があるため削除しない"
-      ],
-      "can_redownload": false,
-      "is_original_asset": true
-    },
-    {
-      "id": "heavy-workspace-archives",
-      "label": "業務プロジェクト内の圧縮・配布パッケージ",
-      "size_gb": 15.438,
-      "logical_size_gb": 15.438,
-      "physical_size_gb": 15.442,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "1,804件。直近90日に1,575件更新。",
-      "confidence": "高（拡張子分類）",
-      "recommended_action": "keep",
-      "reasons": [
-        "展開済みデータと重複する可能性があるが未確認",
-        "初期コアから外して容量を確保"
-      ],
-      "cautions": [
-        "配布原本の可能性があるため整理前に照合",
-        "新しい巨大ZIPは作らない"
-      ],
-      "can_redownload": false,
-      "is_original_asset": false
-    },
-    {
-      "id": "rebuildable-workspace-parts",
-      "label": "再構築候補の依存物・生成物・キャッシュ",
-      "size_gb": 42.855,
-      "logical_size_gb": 42.855,
-      "physical_size_gb": 44.369,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "依存物24.44GBと生成・キャッシュ18.42GB。directory名による推定。",
-      "confidence": "中",
-      "recommended_action": "review",
-      "reasons": [
-        "新しいMacで再インストール・再生成できる可能性が高い",
-        "移行量を大きく減らせる"
-      ],
-      "cautions": [
-        "一律に再取得可とは断定しない",
-        "manifest・lockfile・生成元を先に移す"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    },
-    {
-      "id": "unknown-workspace-binaries",
-      "label": "拡張子なし・既存バイナリなどの要確認データ",
-      "size_gb": 37.453,
-      "logical_size_gb": 37.453,
-      "physical_size_gb": 37.942,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "拡張子やdirectory名だけでは用途を安全に判定できない170,794件。",
-      "confidence": "低",
-      "recommended_action": "hold",
-      "reasons": [
-        "モデル、バイナリ、状態ファイル、元素材が混ざる可能性"
-      ],
-      "cautions": [
-        "中身を確認するまで移行・整理を決めない",
-        "AIコア66GBという計算へ含めない"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    },
-    {
-      "id": "app-support-library",
-      "label": "アプリの支援データ・仮想環境・ブラウザ領域",
-      "size_gb": 102.936,
-      "logical_size_gb": 102.936,
-      "physical_size_gb": 96.187,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "アプリ支援領域とキャッシュが中心。macOS権限で一部未取得。",
-      "confidence": "中",
-      "recommended_action": "hold",
-      "reasons": [
-        "アプリ再インストール後に必要分だけ再設定する方が安全",
-        "ブラウザ一時領域と仮想環境が大きい"
-      ],
-      "cautions": [
-        "アプリ状態や未同期データが混在し得る",
-        "認証データをフォルダごと複製しない"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    },
-    {
-      "id": "local-models-package-caches",
-      "label": "ローカルAIモデル・言語環境・パッケージキャッシュ",
-      "size_gb": 36.438,
-      "logical_size_gb": 36.438,
-      "physical_size_gb": 37.24,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "ローカルモデル13.67GB、開発キャッシュ15.07GB、パッケージキャッシュ7.70GB。",
-      "confidence": "高（配置）",
-      "recommended_action": "review",
-      "reasons": [
-        "多くは再ダウンロード・再構築できる",
-        "初期移行から外すと余裕を確保できる"
-      ],
-      "cautions": [
-        "再取得には通信と時間が必要",
-        "独自モデルや未公開部品がないか確認"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    },
-    {
-      "id": "ai-app-support-remainder",
-      "label": "AIアプリのプラグイン・一時データ・設定残り",
-      "size_gb": 1.263,
-      "logical_size_gb": 1.263,
-      "physical_size_gb": 1.3,
-      "priority_group": "ai_core",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "会話履歴・履歴DB・生成画像を除いたAI設定領域。",
-      "confidence": "中",
-      "recommended_action": "hold",
-      "reasons": [
-        "プラグインと一時データは再取得できる可能性",
-        "設定と認証が混在するため一括コピーしない"
-      ],
-      "cautions": [
-        "必要な設定だけ選び、認証は再ログイン",
-        "一時フォルダは移さない"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    },
-    {
-      "id": "ai-assistant-local-workspace",
-      "label": "別のAIツールの履歴・作業データ",
-      "size_gb": 9.371963192,
-      "logical_size_gb": 9.371963192,
-      "physical_size_gb": 9.74794752,
-      "priority_group": "ai_core",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "最終mtimeは2026-12-02。直近30日は2ファイルのmtime更新だけで、利用実績は未確認。",
-      "confidence": "中（領域全体の容量）",
-      "recommended_action": "hold",
-      "reasons": [
-        "AI常設運用に関係する可能性があるが、用途別の内訳は未確認"
-      ],
-      "cautions": [
-        "認証・秘密値・一時データを除き、必要な履歴と設定だけ選ぶ",
-        "領域を丸ごとコピーしない"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    },
-    {
-      "id": "personal-media-library",
-      "label": "動画・写真ライブラリ",
-      "size_gb": 34.696,
-      "logical_size_gb": 34.696,
-      "physical_size_gb": 35.016,
-      "priority_group": "heavy_optional",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "動画21.18GBと写真13.52GB。",
-      "confidence": "高（容量）",
-      "recommended_action": "keep",
-      "reasons": [
-        "AI常設運用の初期コアではない"
-      ],
-      "cautions": [
-        "個人・仕事の原本が混在し得るため削除しない"
-      ],
-      "can_redownload": false,
-      "is_original_asset": true
-    },
-    {
-      "id": "recent-downloads",
-      "label": "最近のダウンロード",
-      "size_gb": 1.348,
-      "logical_size_gb": 1.348,
-      "physical_size_gb": 1.348,
-      "priority_group": "recent_work",
-      "recent_signal": "medium / 更新だけあり",
-      "signal_basis": "218件中217件が直近30日にmtime更新。利用実績の証明ではない。",
-      "confidence": "高（更新日時）",
-      "recommended_action": "hold",
-      "reasons": [
-        "今の作業でAIに読ませるデータが含まれる可能性"
-      ],
-      "cautions": [
-        "一時取得物と原本を本人判断で分ける"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    },
-    {
-      "id": "other-home-data",
-      "label": "その他の小規模な設定・ツール・保管データ",
-      "size_gb": 8.374957221,
-      "logical_size_gb": 8.374957221,
-      "physical_size_gb": 8.7,
-      "priority_group": "heavy_optional",
-      "recent_signal": "weak / 不明",
-      "signal_basis": "上記の主要領域を除いたホーム直下の合算。",
-      "confidence": "低",
-      "recommended_action": "hold",
-      "reasons": [
-        "小規模だが用途が複数で、一括判断しない"
-      ],
-      "cautions": [
-        "秘密ファイルと端末固有設定を直接移さない"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    },
-    {
-      "id": "reinstall-applications",
-      "label": "インストール済みアプリ（ホーム集計外）",
-      "size_gb": 71.184,
-      "logical_size_gb": 71.184,
-      "physical_size_gb": 58.911,
-      "priority_group": "heavy_optional",
-      "recent_signal": "weak / 不明",
-      "signal_basis": "アプリ本体のlogical容量。利用頻度は未判定。",
-      "confidence": "高（容量）",
-      "recommended_action": "review",
-      "reasons": [
-        "Mac mini側で必要なアプリだけ正規に再インストールできる"
-      ],
-      "cautions": [
-        "ライセンス・プラグイン・端末数制限を確認",
-        "アプリ本体の直接コピーを前提にしない"
-      ],
-      "can_redownload": null,
-      "is_original_asset": false
-    }
-  ],
-  "recent_work_period": {
-    "start_jst": "2026-06-06T00:00:00+09:00",
-    "end_jst": "2026-12-06T17:21:20+09:00",
-    "definition": "2026-06-06の暦日開始からsnapshotまで。mtimeだけを移行・保管・整理の決定条件にしません。"
-  },
-  "recommended_budget_gb": 60,
-  "transfer_method": {
-    "initial_selection": [
-      "ai-core-history",
-      "ai-core-primary-rule",
-      "ai-core-workspace-code-state",
-      "recent-work-project-images",
-      "recent-work-legacy-codex-core",
-      "recent-ai-generated-images",
-      "automation-registration-metadata"
-    ],
-    "initial_selection_logical_gb": 54.107089779,
-    "method": "元Mac内に巨大ZIPを作らず、外付けSSDまたはMac miniへ小分けで直接コピーする",
-    "verification": [
-      "各まとまりのファイル数とlogical容量をコピー前後で照合",
-      "状態DBはアプリ停止中の整合した時点でコピー",
-      "認証は新しいMacで再ログイン",
-      "定期実行は元MacとMac miniで同時に有効化しない"
-    ]
-  }
+  "restore_order": [
+    "Mac miniの実空き容量を測る",
+    "復元用材料ZIPをコピーしてSHA-256照合",
+    "ChatGPT/Codex、Claude Code、Obsidian、Logi Options+、必要runtimeを再インストール",
+    "ルール・skills・memory・文章ナレッジを配置",
+    "業務アプリは1つずつ設定例から復元し、再ログイン",
+    "旧Macを止めた処理だけ、新Macで単発検証",
+    "必要な定期jobだけ最後に有効化"
+  ]
 }
